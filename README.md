@@ -9,16 +9,16 @@
 ![Linux](https://img.shields.io/badge/Linux-4.19.236-7c3aed?style=for-the-badge)
 ![Device](https://img.shields.io/badge/Device-RMX3241-0891b2?style=for-the-badge)
 ![Firmware](https://img.shields.io/badge/Tested-RUI4%20F.11-15803d?style=for-the-badge)
-![Release](https://img.shields.io/badge/Release-R1%20RC2%20validation-f59e0b?style=for-the-badge)
+![Release](https://img.shields.io/badge/Release-R1%20RC3%20validation-f59e0b?style=for-the-badge)
 [![Original materials: Proprietary](https://img.shields.io/badge/Original%20materials-All%20Rights%20Reserved-9333ea?style=for-the-badge)](LICENSE)
 [![Kernel: GPL-2.0-only](https://img.shields.io/badge/Kernel-GPL--2.0--only-64748b?style=for-the-badge)](NOTICES.md)
 
-[**Releases**](../../releases) · [**Changelog**](CHANGELOG.md) · [**RC2 release notes**](RELEASE_NOTES.md) · [**Credits & licensing**](NOTICES.md) · [**Report a bug**](../../issues)
+[**Releases**](../../releases) · [**Changelog**](CHANGELOG.md) · [**RC3 release notes**](RELEASE_NOTES.md) · [**Credits & licensing**](NOTICES.md) · [**Report a bug**](../../issues)
 
 </div>
 
 > [!IMPORTANT]
-> RC2 is a validation candidate, not a public-ready release. Do not redistribute or flash it until the corresponding source, third-party redistribution review and physical recovery validation are complete. See [RC2 release notes](RELEASE_NOTES.md).
+> RC3 is a validation candidate, not a public-ready release. Do not redistribute or flash it until the corresponding source, third-party redistribution review and physical recovery validation are complete. See [RC3 release notes](RELEASE_NOTES.md).
 
 ## Highlights
 

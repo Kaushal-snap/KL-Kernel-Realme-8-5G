@@ -1,5 +1,12 @@
 # Changelog
 
+## R1 RC3 — validation candidate
+
+- RC2 physical recovery failed at device guard before any write; observed RE513CL1 alias supported with exact mounted RMX3241 F.11 proof.
+- Read-only recovery mount handling and branded KL-Kernel / Kaushal Labana ASCII banner.
+- Seven local identity/mount guard tests PASS; physical RC3 recovery NOT TESTED.
+- Identical kernel and Manager APK payloads; no arbitrary device or firmware support.
+
 ## R1 RC — preparation (2026-12-08)
 
 - Linux 4.19.236 with KL-Kernel branding and KernelSU Next integration.

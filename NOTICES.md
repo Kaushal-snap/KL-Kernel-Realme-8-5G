@@ -19,4 +19,4 @@ KL Manager and branding are separate from the kernel. Existing component license
 
 ## Release status
 
-The exact corresponding kernel source package and redistribution inventory have not yet been prepared for public distribution. RC2 assets were uploaded, but the candidate is not ready for public distribution. Keep it unpublished until these requirements and physical recovery validation are complete. 
+The exact corresponding kernel source package and redistribution inventory have not yet been prepared for public distribution. RC3 candidate is being prepared, but the candidate is not ready for public distribution. Keep it unpublished until these requirements and physical recovery validation are complete. 
