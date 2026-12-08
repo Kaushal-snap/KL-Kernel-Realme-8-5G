@@ -1,0 +1,71 @@
+name: Replace RC3 with verified RC4 in draft
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rc4-draft-once.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    if: github.repository == 'Kaushal-snap/KL-Kernel-Realme-8-5G'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify old assets and restore draft status
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="repos/$GITHUB_REPOSITORY/releases/474083368"
+          gh api "$release" > before.json
+          jq -e '.tag_name=="v1.0-rc3" and (.assets|length==3) and any(.assets[]; .id==851617304 and .digest=="sha256:c0f09f0bcdc31597dbef6a3d3e6ab93b82b7becaae3184d795955e395edb6ba5")' before.json >/dev/null
+          gh api --method PATCH "$release" -F draft=true -F prerelease=true | jq -e '.draft==true' >/dev/null
+          gh api -H "Accept: application/octet-stream" repos/$GITHUB_REPOSITORY/releases/assets/851617304 > rc3.zip
+      - name: Reconstruct and verify exact RC4
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, zipfile
+          p=pathlib.Path("rc3.zip")
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="c0f09f0bcdc31597dbef6a3d3e6ab93b82b7becaae3184d795955e395edb6ba5"
+          edits=json.loads(r'''{"META-INF/com/google/android/update-binary":[[21,1,["  say ' KL-Kernel 4.19.236 | R1 RC4'"]],[23,1,["  say ' RMX3241 F.11 tested baseline'"]],[27,6,["# Device and firmware names are not compatibility evidence.","say \"Checking boot layout and signed vendor module compatibility\""]],[45,1,["# guess a block device. Only accept modules from mounted partitions."]],[69,1,[]],[71,19,[]],[109,2,["say \"Pinned vendor module hashes verified\"","# Construct a full-size image with zero padding. Verify the entire partition.","cp boot.img target.img || fail \"Cannot stage target image\"","dd if=/dev/zero bs=2048 count=\"$(((size-20756480)/2048))\" >> target.img 2>/dev/null || fail \"Cannot pad target image\"","[ \"$(wc -c < target.img)\" -eq \"$size\" ] || fail \"Target size mismatch\"","if cmp -s \"$block\" target.img; then"]],[156,2,["# Write complete known image, verify full partition, restore backup on failure.","if ! dd if=target.img of=\"$block\" bs=2048 || ! sync || ! cmp -s \"$block\" target.img; then"]]],"README.txt":[[0,1,["KL-Kernel 4.19.236 - Release 1 (RC4) - PRIVATE TEST"]],[9,3,["RC3 physical recovery passed device and read-only mount checks but failed","literal installed firmware string lookup before any write.","RC4 does not gate on device names or firmware strings. It checks the exact","pinned vendor module set, boot size, header, ramdisk, DTB and zero tail.","It writes and verifies the full padded boot partition; physical RC4 pending."]],[14,3,["ramdisk and DTB match the reviewed environment. Other devices/firmware remain unverified. Incompatible boot layouts,","modules, modified ramdisks, unknown trailing data and locked bootloaders are rejected.","Mount installed vendor and decrypt data before recovery installation."]]]}''')
+          target=pathlib.Path("KL-Kernel-RMX3241-RUI4-F11-R1-RC4.zip")
+          with zipfile.ZipFile(p) as old, zipfile.ZipFile(target,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as out:
+              assert old.testzip() is None
+              for entry in old.infolist():
+                  data=old.read(entry.filename)
+                  if entry.filename in edits:
+                      lines=data.decode("utf-8").split("\n")
+                      for at,count,new in reversed(edits[entry.filename]):
+                          lines[at:at+count]=new
+                      data="\n".join(lines).encode()
+                  info=zipfile.ZipInfo(entry.filename,(1980,1,1,0,0,0))
+                  info.create_system=3
+                  info.external_attr=entry.external_attr
+                  info.compress_type=zipfile.ZIP_DEFLATED
+                  out.writestr(info,data)
+          assert hashlib.sha256(target.read_bytes()).hexdigest()=="7ef0280b6caa50e7e3811905d5e7db87c737165fc889d809996ce695a1fdc5b0", "rebuild differs; no upload"
+          with zipfile.ZipFile(target) as z:
+              assert z.testzip() is None
+          print("RC4 exact archive verified")
+          PY
+      - name: Replace asset and remove old tag only after verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="repos/$GITHUB_REPOSITORY/releases/474083368"
+          name="KL-Kernel-RMX3241-RUI4-F11-R1-RC4.zip"
+          gh api "$release" | jq -e '.draft==true and .tag_name=="v1.0-rc3" and (.assets|length==3)' >/dev/null
+          gh release upload v1.0-rc3 "$name" --repo "$GITHUB_REPOSITORY"
+          gh api "$release" | jq -e --arg n "$name" '.draft==true and any(.assets[]; .name==$n and .digest=="sha256:7ef0280b6caa50e7e3811905d5e7db87c737165fc889d809996ce695a1fdc5b0" and .size==37446413 and .state=="uploaded")' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/contents/RELEASE_NOTES.md?ref=$GITHUB_SHA" --jq .content | base64 -d > notes.md
+          jq -n --rawfile body notes.md '{tag_name:"v1.0-rc4",name:"KL-Kernel — Release 1 RC4",body:$body,draft:true,prerelease:true}' > patch.json
+          gh api --method PATCH "$release" --input patch.json | jq -e --rawfile body notes.md '.draft==true and .tag_name=="v1.0-rc4" and .body==$body' >/dev/null
+          gh api --method DELETE repos/$GITHUB_REPOSITORY/releases/assets/851617304
+          gh api "$release" > final.json
+          jq -e '.draft==true and .tag_name=="v1.0-rc4" and (.assets|length==3) and ([.assets[].digest]|sort)==(["sha256:7ef0280b6caa50e7e3811905d5e7db87c737165fc889d809996ce695a1fdc5b0","sha256:42fc65eda17e7f2d5172186b9ce89d49e0ec8bdaa4c2090252dfbca4711aeacf","sha256:1a11d27dfe0351bfae33e7f1277dd163a8ec0fd8ad1f9a2f4eae06fdf8806bc5"]|sort)' final.json >/dev/null
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" | jq -se 'flatten | all(.tag_name!="v1.0-rc3")' >/dev/null
+          gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/v1.0-rc3"
+          echo "RC4 draft, three assets verified; obsolete RC3 removed."

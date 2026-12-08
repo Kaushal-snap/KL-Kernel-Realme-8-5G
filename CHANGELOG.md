@@ -1,3 +1,10 @@
+# R1 RC4 — private validation candidate
+
+- RC3 phone firmware-string guard failed before boot write.
+- Removed model and firmware text gates; exact vendor binary hashes, boot layout, unlocked bootloader, backup and rollback remain mandatory.
+- Full partition padded write and full readback verification; 5/5 local simulations PASS. Physical recovery and new rollback fault injection NOT TESTED.
+- Kernel and APK payloads unchanged. Not universal device or firmware support.
+
 # Changelog
 
 ## R1 RC3 — validation candidate
