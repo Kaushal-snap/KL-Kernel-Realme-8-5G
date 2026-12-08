@@ -1,0 +1,30 @@
+name: Save RC2 release notes and unpublish
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rc2-draft-once.yml']
+permissions:
+  contents: write
+jobs:
+  save-draft:
+    if: github.repository == 'Kaushal-snap/KL-Kernel-Realme-8-5G'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and update existing release only
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="repos/Kaushal-snap/KL-Kernel-Realme-8-5G/releases/474083368"
+          gh api "$release" > "$RUNNER_TEMP/before.json"
+          gh api "repos/Kaushal-snap/KL-Kernel-Realme-8-5G/contents/RELEASE_NOTES.md?ref=$GITHUB_SHA" --jq .content | base64 -d > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md"
+          jq -e '.id == 474083368 and .tag_name == "v1.0-rc2" and (.assets | length == 3) and ([.assets[].digest] | sort) == (["sha256:c22af7531734c2925bdc7a532cdd0b7dc13db6b05fd55d3553bf822721c3c3d4","sha256:42fc65eda17e7f2d5172186b9ce89d49e0ec8bdaa4c2090252dfbca4711aeacf","sha256:1a11d27dfe0351bfae33e7f1277dd163a8ec0fd8ad1f9a2f4eae06fdf8806bc5"] | sort)' "$RUNNER_TEMP/before.json" >/dev/null
+          jq -e --rawfile notes "$RUNNER_TEMP/notes.md" '(.body // "") == "" or .body == $notes' "$RUNNER_TEMP/before.json" >/dev/null
+          jq -n --rawfile body "$RUNNER_TEMP/notes.md" '{body:$body,draft:true,prerelease:true}' > "$RUNNER_TEMP/patch.json"
+          gh api --method PATCH "$release" --input "$RUNNER_TEMP/patch.json" > "$RUNNER_TEMP/after.json"
+          jq -e --rawfile notes "$RUNNER_TEMP/notes.md" '.id == 474083368 and .draft == true and .prerelease == true and .body == $notes' "$RUNNER_TEMP/after.json" >/dev/null
+          diff <(jq -S '[.assets[] | {id,name,digest,size}] | sort_by(.id)' "$RUNNER_TEMP/before.json") <(jq -S '[.assets[] | {id,name,digest,size}] | sort_by(.id)' "$RUNNER_TEMP/after.json")
+          echo "RC2 draft saved; release description verified; all assets unchanged."
