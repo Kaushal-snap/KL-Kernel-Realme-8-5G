@@ -1,0 +1,27 @@
+name: Remove obsolete RC2 tag
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/remove-rc2-tag-once.yml']
+permissions:
+  contents: write
+jobs:
+  remove-old-tag:
+    if: github.repository == 'Kaushal-snap/KL-Kernel-Realme-8-5G'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify replacement and remove only obsolete tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/474083368" > before.json
+          jq -e '.tag_name=="v1.0-rc3" and (.assets|length==3) and any(.assets[]; .name=="KL-Kernel-RMX3241-RUI4-F11-R1-RC3.zip" and .digest=="sha256:c0f09f0bcdc31597dbef6a3d3e6ab93b82b7becaae3184d795955e395edb6ba5")' before.json >/dev/null
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" | jq -se 'flatten | all(.tag_name!="v1.0-rc2")' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.0-rc2" | jq -e '.object.sha=="5575dd8f3a87385133df233869c32924a7e0eaa5" and .ref=="refs/tags/v1.0-rc2"' >/dev/null
+          gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/v1.0-rc2"
+          gh api "repos/$GITHUB_REPOSITORY/releases/474083368" > after.json
+          diff <(jq -S '{id,tag_name,draft,prerelease,assets:[.assets[]|{id,name,size,digest}]}' before.json) <(jq -S '{id,tag_name,draft,prerelease,assets:[.assets[]|{id,name,size,digest}]}' after.json)
+          echo "Obsolete RC2 tag removed. RC3 release and assets unchanged."
