@@ -10,6 +10,8 @@
 ![Device](https://img.shields.io/badge/Device-RMX3241-0891b2?style=for-the-badge)
 ![Firmware](https://img.shields.io/badge/Tested-RUI4%20F.11-15803d?style=for-the-badge)
 ![Release](https://img.shields.io/badge/Release-R1%20RC%20preparation-f59e0b?style=for-the-badge)
+[![Original materials: Proprietary](https://img.shields.io/badge/Original%20materials-All%20Rights%20Reserved-9333ea?style=for-the-badge)](LICENSE)
+[![Kernel: GPL-2.0-only](https://img.shields.io/badge/Kernel-GPL--2.0--only-64748b?style=for-the-badge)](NOTICES.md)
 
 [**Releases**](../../releases) · [**Changelog**](CHANGELOG.md) · [**Credits & licensing**](NOTICES.md) · [**Report a bug**](../../issues)
 
@@ -51,6 +53,10 @@ The release will include a separate KL Manager APK. Install it manually if neces
 
 ## Licensing
 
-KL-Kernel is a modified Linux kernel, **GPL-2.0-only**, not a proprietary replacement license. Corresponding source and compilation/installation scripts must be made available for distributed binaries. Original authors retain their copyrights. Private signing keys, personal logs and unrelated development work are not part of the public source delivery. See [NOTICES](NOTICES.md).
+**Copyright © 2026 Kaushal Labana (KL 06). All Rights Reserved.**
+
+Original independently owned release materials are **Proprietary / All Rights Reserved**, subject to the scope and exceptions in [LICENSE](LICENSE). Unauthorized copying, modification, redistribution, sublicensing or commercial use of these materials requires prior written permission, except as otherwise permitted by applicable licenses, law or GitHub's terms.
+
+The modified Linux kernel remains **GPL-2.0-only**. Corresponding source and compilation/installation scripts must be made available for distributed binaries. KernelSU Next and other third-party components retain their applicable licenses and copyrights. Previously granted open-source rights are not revoked. See [NOTICES](NOTICES.md). Private signing keys, personal logs and unrelated development work remain private.
 
 Independent project; not affiliated with Realme or MediaTek.
