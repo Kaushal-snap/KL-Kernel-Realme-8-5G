@@ -9,16 +9,16 @@
 ![Linux](https://img.shields.io/badge/Linux-4.19.236-7c3aed?style=for-the-badge)
 ![Device](https://img.shields.io/badge/Device-RMX3241-0891b2?style=for-the-badge)
 ![Firmware](https://img.shields.io/badge/Tested-RUI4%20F.11-15803d?style=for-the-badge)
-![Release](https://img.shields.io/badge/Release-R1%20RC4%20validation-f59e0b?style=for-the-badge)
+![Release](https://img.shields.io/badge/Release-IMG%20RC1%20draft-f59e0b?style=for-the-badge)
 [![Original materials: Proprietary](https://img.shields.io/badge/Original%20materials-All%20Rights%20Reserved-9333ea?style=for-the-badge)](LICENSE)
 [![Kernel: GPL-2.0-only](https://img.shields.io/badge/Kernel-GPL--2.0--only-64748b?style=for-the-badge)](NOTICES.md)
 
-[**Releases**](../../releases) · [**Changelog**](CHANGELOG.md) · [**RC4 release notes**](RELEASE_NOTES.md) · [**Credits & licensing**](NOTICES.md) · [**Report a bug**](../../issues)
+[**Releases**](../../releases) · [**Changelog**](CHANGELOG.md) · [**IMG RC1 release notes**](RELEASE_NOTES.md) · [**Credits & licensing**](NOTICES.md) · [**Report a bug**](../../issues)
 
 </div>
 
 > [!IMPORTANT]
-> RC4 is a validation candidate, not a public-ready release. Do not redistribute or flash it until the corresponding source, third-party redistribution review and physical recovery validation are complete. See [RC4 release notes](RELEASE_NOTES.md).
+> IMG RC1 is a draft validation candidate, not a public-ready release. Do not redistribute or flash it until the corresponding source, third-party redistribution review and fresh physical boot/rollback validation are complete. See [IMG RC1 release notes](RELEASE_NOTES.md).
 
 ## Highlights
 
@@ -41,15 +41,15 @@
 | Manager v0.4 profile readback | 25/25 PASS |
 | Manager v0.4 action logs | 9/9 PASS |
 | v0.4.1 branded launcher | Build and APK signature PASS; phone test pending |
-| New recovery installer | Host simulation PASS; physical recovery pending |
+| Standalone boot IMG + two APKs | SHA-256 verified; fresh physical validation pending |
 | Other devices or firmware | NOT VERIFIED |
 | FPS, battery endurance, sustained thermal/charging | NOT VERIFIED |
 
 ## Installation
 
-An unlocked bootloader and compatible custom recovery are required. Save the original boot image off-device. The planned recovery release preserves compatibility checks and verifies the backup before writing. Do not force a rejected installation. Recovery access after an incompatible flash is not guaranteed.
+The IMG RC1 draft contains a complete boot image and two separate APKs, not a flashable recovery ZIP. A compatible unlocked RMX3241 running exact RUI 4 F.11, verified off-device boot backup, and known working recovery/fastbootd route are prerequisites for controlled validation. A standalone image does not run the previous ZIP installer's compatibility, backup or rollback checks automatically. Do not flash a locked bootloader, RUI 2 or unverified firmware; do not relock while using a modified boot image.
 
-The release will include a separate KL Manager APK. Install it manually if necessary; automatic installation is not guaranteed. Root access must be explicitly granted by the user.
+KL Manager and KernelSU Next are separate APKs for manual installation. Root access must be explicitly granted by the user. Publication and general installation are on hold pending fresh physical validation and licensing/source review.
 
 ## Licensing
 
