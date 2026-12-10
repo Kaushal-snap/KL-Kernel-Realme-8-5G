@@ -4,7 +4,7 @@ Target: Realme 8 5G (RMX3241), Realme UI 4.0 F.11, ARM64, Linux 4.19.236.
 
 ## Source status
 
-This repository publishes the source changes, base config, merge resolvers, ABI checks and build recipes for the pinned candidate. It is a reconstruction kit, not a complete checkout of the modified kernel. A ROM build cannot yet use this repository directly as its kernel tree. A full corresponding-source export, final generated configuration, installation scripts and independent rebuild comparison remain pending.
+The [complete kernel source tree](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/source/f11-4.19.236) is available on branch `source/f11-4.19.236`. Export [CI](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/actions/runs/48601278821) passed compilation and 449/449 radio ABI checks. Commit `7a92554a2c701df235eb092c88c2b4924607a590`, tree `a25c091fa51e10423a6be0e64dd10a63400a7cf3`. The final configuration is `arch/arm64/configs/kl_kernel_f11_defconfig`. The main branch remains a reconstruction kit and release documentation. Independent binary identity, installation scripts, redistribution review and fresh physical validation remain pending.
 
 ## Pinned inputs
 
@@ -22,7 +22,7 @@ Clone this repository. Review [merge recipe](build-recipes/f11-merge-diagnostic.
 
 ## ROM integration
 
-Once an assembled kernel tree is exported and validated, a ROM maintainer can place it at `kernel/realme/mt6833` (or the location required by their device tree), set the device tree's kernel source/config options to the actual exported config, and integrate the matching kernel-side vendor module sources. These are illustrative paths, not a tested Android 17 BoardConfig. Do not point a ROM build at this patch kit as if it were the kernel tree. Verify DTB/DTBO, module signatures, ABI, VINTF/HAL, RIL, SELinux and actual phone boot before distribution. Do not reuse on RUI 2/3 or a locked bootloader.
+A ROM maintainer can clone the full source branch and place it at `kernel/realme/mt6833` (or the location required by their device tree), set the device tree's kernel source/config options to the actual exported config, and integrate the matching kernel-side vendor module sources. These are illustrative paths, not a tested Android 17 BoardConfig. Do not point a ROM build at this patch kit as if it were the kernel tree. Verify DTB/DTBO, module signatures, ABI, VINTF/HAL, RIL, SELinux and actual phone boot before distribution. Do not reuse on RUI 2/3 or a locked bootloader.
 
 ## Licensing
 

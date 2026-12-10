@@ -13,7 +13,7 @@
 [![Original materials: Proprietary](https://img.shields.io/badge/Original%20materials-All%20Rights%20Reserved-9333ea?style=for-the-badge)](LICENSE)
 [![Kernel: GPL-2.0-only](https://img.shields.io/badge/Kernel-GPL--2.0--only-64748b?style=for-the-badge)](NOTICES.md)
 
-[**Kernel source**](SOURCE.md) · [**Releases**](../../releases) · [**Changelog**](CHANGELOG.md) · [**IMG RC1 release notes**](RELEASE_NOTES.md) · [**Credits & licensing**](NOTICES.md) · [**Report a bug**](../../issues)
+[**Full kernel source**](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/source/f11-4.19.236) · [**Source guide**](SOURCE.md) · [**Releases**](../../releases) · [**Changelog**](CHANGELOG.md) · [**IMG RC1 release notes**](RELEASE_NOTES.md) · [**Credits & licensing**](NOTICES.md) · [**Report a bug**](../../issues)
 
 </div>
 
