@@ -2,7 +2,7 @@ name: F11 OEM kernel candidate
 on:
   push:
     branches: [work/f11-input-tooling]
-    paths: ['.github/workflows/f11-kernel.yml','kl-pixel-17/kernel/**','!kl-pixel-17/kernel/try-stable-update.sh','!kl-pixel-17/kernel/merge-stable-diagnostic.sh','!kl-pixel-17/kernel/export-merge-conflicts.py','!kl-pixel-17/kernel/resolve-stable236-batch*.py']
+    paths: ['.github/workflows/f11-kernel.yml','kernel/**','!kernel/try-stable-update.sh','!kernel/merge-stable-diagnostic.sh','!kernel/export-merge-conflicts.py','!kernel/resolve-stable236-batch*.py']
   workflow_call:
     inputs:
       stable_experiment:
@@ -64,8 +64,8 @@ jobs:
         run: |
           set -euxo pipefail
           exec > >(tee -a evidence/source-integration.log) 2>&1
-          git -C oem apply "$GITHUB_WORKSPACE/kl-pixel-17/kernel/patches/f11-radio-kernel.patch"
-          git -C oem apply "$GITHUB_WORKSPACE/kl-pixel-17/kernel/patches/f11-mmc-host-ops.patch"
+          git -C oem apply "$GITHUB_WORKSPACE/kernel/patches/f11-radio-kernel.patch"
+          git -C oem apply "$GITHUB_WORKSPACE/kernel/patches/f11-mmc-host-ops.patch"
           if test "${{ inputs.stable_merge }}" = true; then
             test "${{ inputs.stable_experiment }}" != true
             (cd merge-delta && sha256sum -c SHA256SUMS)
@@ -76,9 +76,9 @@ jobs:
             test "$(git -C oem write-tree)" = "$(cat merge-delta/result.tree)"
             cp merge-delta/{base.tree,result.tree,SHA256SUMS} evidence/
           fi
-          git -C vendor-src apply "$GITHUB_WORKSPACE/kl-pixel-17/kernel/patches/f11-radio-vendor.patch"
+          git -C vendor-src apply "$GITHUB_WORKSPACE/kernel/patches/f11-radio-vendor.patch"
           mkdir -p evidence
-          cp kl-pixel-17/kernel/configs/f11-module-signing.pem oem/certs/f11-module-signing.pem
+          cp kernel/configs/f11-module-signing.pem oem/certs/f11-module-signing.pem
           test -d vendor-src/vendor
           test ! -e oem/vendor
           ln -s ../vendor-src/vendor oem/vendor
@@ -109,17 +109,17 @@ jobs:
           for p in kernel/sched_assist kernel/locking/klockopt arch/arm64/kernel/rootguard; do
             test -f "oem/$p/Kconfig"
           done
-          git -C vendor-src apply "$GITHUB_WORKSPACE/kl-pixel-17/kernel/patches/f11-sensor-kbuild.patch"
+          git -C vendor-src apply "$GITHUB_WORKSPACE/kernel/patches/f11-sensor-kbuild.patch"
           mkdir vendor-src/vendor/kernel-4.19
           ln -s "$GITHUB_WORKSPACE/oem/drivers" vendor-src/vendor/kernel-4.19/drivers
-          python3 kl-pixel-17/kernel/check-f11-headers.py oem | tee evidence/header-paths.txt
+          python3 kernel/check-f11-headers.py oem | tee evidence/header-paths.txt
           git -C oem status --short > evidence/oem-integration.txt
           git -C vendor-src rev-parse HEAD > evidence/vendor-commit.txt
       - name: Apply experimental upstream stable update
         if: inputs.stable_experiment == true
         run: |
           set -euxo pipefail
-          bash kl-pixel-17/kernel/try-stable-update.sh oem evidence 2>&1 | tee evidence/stable-update.log
+          bash kernel/try-stable-update.sh oem evidence 2>&1 | tee evidence/stable-update.log
       - uses: actions/cache@v4
         with:
           path: clang-prebuilt
@@ -159,7 +159,7 @@ jobs:
             sleep "$((attempt * 5))"
           done
           git -C ksu-next checkout --detach FETCH_HEAD
-          git -C ksu-next apply "$GITHUB_WORKSPACE/kl-pixel-17/kernel/patches/f11-ksu-seccomp-layout.patch"
+          git -C ksu-next apply "$GITHUB_WORKSPACE/kernel/patches/f11-ksu-seccomp-layout.patch"
           cp -a ksu-next oem/KernelSU-Next
           ln -s ../KernelSU-Next/kernel oem/drivers/kernelsu
           # Keep the pinned KernelSU implementation. Its Kbuild detects/backports
@@ -171,8 +171,8 @@ jobs:
         run: |
           set -euxo pipefail
           mkdir -p "$GITHUB_WORKSPACE/evidence" "$GITHUB_WORKSPACE/out"
-          test -s kl-pixel-17/kernel/configs/f11-stock.config
-          cp kl-pixel-17/kernel/configs/f11-stock.config out/.config
+          test -s kernel/configs/f11-stock.config
+          cp kernel/configs/f11-stock.config out/.config
           oem/scripts/config --file out/.config -e TCP_CONG_ADVANCED -e TCP_CONG_CUBIC -e TCP_CONG_BBR -e WIREGUARD
           oem/scripts/config --file out/.config --set-str LOCALVERSION "-KL-Kernel" -d LOCALVERSION_AUTO
           oem/scripts/config --file out/.config --set-str SYSTEM_TRUSTED_KEYS certs/f11-module-signing.pem
@@ -182,9 +182,9 @@ jobs:
           export PATH="$GITHUB_WORKSPACE/clang-prebuilt/clang-r383902/bin:$PATH"
           export ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-
           make -C oem O="$GITHUB_WORKSPACE/out" CC=clang LLVM=1 LLVM_IAS=1 olddefconfig 2>&1 | tee evidence/config.log
-          diff -u kl-pixel-17/kernel/configs/f11-stock.config out/.config > evidence/config.diff || test "$?" = 1
+          diff -u kernel/configs/f11-stock.config out/.config > evidence/config.diff || test "$?" = 1
           for opt in LOCKING_PROTECT LOOK_AROUND SHRINK_LRU_TRYLOCK; do grep -Fx "CONFIG_$opt=y" out/.config; done
-          python3 kl-pixel-17/kernel/check-android-primitives.py out/.config | tee evidence/android-primitives.txt
+          python3 kernel/check-android-primitives.py out/.config | tee evidence/android-primitives.txt
           # The pinned KSU Kbuild mutates core source at parse time. Force its
           # parent Kbuild directory target BEFORE building any core translation unit.
           # Otherwise fs/namespace.o can predate the path_umount backport.
@@ -249,7 +249,7 @@ jobs:
           cp out/Module.symvers evidence/Module.symvers
           cp out/System.map evidence/System.map
           # Diagnostic only. Capture every identifiable radio-export compilation unit.
-          python3 kl-pixel-17/kernel/capture-radio-types.py out evidence/radio-types | tee evidence/radio-type-coverage.txt
+          python3 kernel/capture-radio-types.py out evidence/radio-types | tee evidence/radio-type-coverage.txt
           mkdir -p evidence/layouts
           for type in timerqueue_head device sock packet_type Qdisc Qdisc_ops backing_dev_info in_device perf_event_context lwtunnel_state module mmc_host; do
             if pahole -C "$type" out/vmlinux > "evidence/layouts/$type.txt" 2> "evidence/layouts/$type.stderr" && test -s "evidence/layouts/$type.txt"; then
@@ -258,7 +258,7 @@ jobs:
               echo "UNAVAILABLE $type"
             fi
           done | tee evidence/layouts/status.txt
-          python3 kl-pixel-17/kernel/check-f11-radio-abi.py out/Module.symvers | tee evidence/radio-abi.txt
+          python3 kernel/check-f11-radio-abi.py out/Module.symvers | tee evidence/radio-abi.txt
           sha256sum out/arch/arm64/boot/Image.gz > evidence/SHA256SUMS
           test -e out/.config
           if test -d oem/drivers/kernelsu; then

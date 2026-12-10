@@ -204,7 +204,7 @@ PY
         # The OEM tree already supports beacon protection key IDs 6–7.
         # Keep that feature while applying upstream pairwise/IGTK bounds.
         printf '%s  %s\n' b36a2be6c305f3e102afdb50f9669d0ea74561525f53332e573ae8e71b561d8b "$dir/$patch" | sha256sum -c -
-        local_patch="$PWD/kl-pixel-17/kernel/patches/stable194-nl80211-util.patch"
+        local_patch="$PWD/kernel/patches/stable194-nl80211-util.patch"
         printf '%s  %s\n' 1e6687e46d596496c5e1b6a6ddd111fe474aec9d978fbb51d56c2902cd8d2ec5 "$local_patch" | sha256sum -c -
         git -C "$root" apply --check --exclude=net/wireless/util.c "$dir/$patch"
         git -C "$root" apply --check "$local_patch"
@@ -263,7 +263,7 @@ PY
         # Upstream b7e188ec98b1644ff70a6d3624ea16aadc39f5e0.
         # Retain the OEM target_vma argument and reclaim-trylock cleanup.
         printf '%s  %s\n' edbcb377af1bd012110d655e842276a7787533ab60d8d7a742900578042b18db "$dir/$patch" | sha256sum -c -
-        local_patch="$PWD/kl-pixel-17/kernel/patches/stable197-rmap.patch"
+        local_patch="$PWD/kernel/patches/stable197-rmap.patch"
         printf '%s  %s\n' 2dc686b469016cb229e91319483cbbfbe684d30783b8752e1f5cbb35c6a0e89e "$local_patch" | sha256sum -c -
         git -C "$root" apply --check "$local_patch"
         git -C "$root" apply "$local_patch"

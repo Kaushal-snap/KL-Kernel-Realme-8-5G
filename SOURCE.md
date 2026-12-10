@@ -18,7 +18,7 @@ This repository publishes the source changes, base config, merge resolvers, ABI 
 
 ## Reconstruction
 
-Clone this repository. Review [merge recipe](build-recipes/f11-merge-diagnostic.yml) and [kernel recipe](build-recipes/f11-kernel.yml). The former fetches pinned sources, applies OEM patches, replays the ten merge resolvers and exports a verified delta; the latter applies that delta, integrates the matching vendor modules and KernelSU Next, configures and builds the kernel, and checks radio ABI. The archived recipes are not active GitHub Actions. To run them in a separate build checkout, restore their original paths under `.github/workflows/`, adapt branch triggers, and review all dependencies. The original paths inside the recipes are preserved. The public module verification certificate is not a private signing key.
+Clone this repository. Review [merge recipe](build-recipes/f11-merge-diagnostic.yml) and [kernel recipe](build-recipes/f11-kernel.yml). The former fetches pinned sources, applies OEM patches, replays the ten merge resolvers and exports a verified delta; the latter applies that delta, integrates the matching vendor modules and KernelSU Next, configures and builds the kernel, and checks radio ABI. The archived recipes are not active GitHub Actions. To run them in a separate build checkout, restore their original paths under `.github/workflows/`, adapt branch triggers, and review all dependencies. The recipe paths are adapted to this repository's kernel/ directory. The public module verification certificate is not a private signing key.
 
 ## ROM integration
 
@@ -26,4 +26,4 @@ Once an assembled kernel tree is exported and validated, a ROM maintainer can pl
 
 ## Licensing
 
-Kernel modifications retain applicable upstream licenses, including GPL-2.0-only with applicable Linux syscall exception. The original Linux [COPYING](kl-pixel-17/kernel/COPYING) and [license texts](kl-pixel-17/kernel/LICENSES/) are provided. Preserve all upstream notices. See [NOTICES.md](NOTICES.md); the repository's proprietary presentation license does not restrict GPL-covered code. No binary release is authorized by this source-kit publication.
+Kernel modifications retain applicable upstream licenses, including GPL-2.0-only with applicable Linux syscall exception. The original Linux [COPYING](kernel/COPYING) and [license texts](kernel/LICENSES/) are provided. Preserve all upstream notices. See [NOTICES.md](NOTICES.md); the repository's proprietary presentation license does not restrict GPL-covered code. No binary release is authorized by this source-kit publication.
