@@ -1,12 +1,12 @@
-# KL-Kernel — Release 1 RC4
+# KL-Kernel — IMG RC1
 
 **By Kaushal Labana | KL 06**  
 **Linux:** 4.19.236-KL-Kernel+  
 **Test target:** Realme 8 5G (RMX3241), Realme UI 4.0, RMX3241_11_F.11  
-**Status:** Private validation / pre-release — not ready for public distribution.
+**Status:** Draft validation candidate — not ready for public distribution.
 
 > [!WARNING]
-> The kernel payload has booted on the owner's F.11 device. RC2 physical recovery rejected the observed RE513CL1 identity before any boot write. RC3 passed device identification and mounting in physical recovery but failed literal firmware-string lookup before writing. RC4 removes name/version-string gates; actual binary compatibility checks remain mandatory. Five local simulations passed; physical RC4 recovery remains untested. Other firmware and devices are not verified. Do not flash or redistribute this candidate until validation and corresponding-source requirements are complete.
+> The same kernel payload previously booted on the owner's F.11 device. A subsequent custom-kernel bootloop was reported; the exact flashed ZIP and root cause are not established. The device was recovered using its historical APatch boot image. The new draft is packaging-only: three unchanged payloads, no new kernel build. Fresh physical boot, hardware and rollback validation remains pending. Do not flash or redistribute until validation and corresponding-source requirements are complete.
 
 ## Changelog
 
@@ -17,8 +17,8 @@
 - KL Manager: Balanced, Gaming, Performance, Cool and Battery Saver; automatic switching and original-settings restore.
 - Live CPU/GPU readings, battery temperature, profile checks and automatic diagnostic logs.
 - KL Manager v0.4.1: original KL-06 icon; same-signer APK update.
-- No device-name or firmware-version-string gate; exact pinned vendor module hashes and boot layout remain required. Full-size padded boot image and complete readback verification; KL-Kernel branding retained.
-- Guarded recovery installation, full boot backup and write-failure rollback. Existing compatible kernel bytes may differ; F.11 vendor and non-kernel boot checks remain mandatory.
+- Standalone complete Android boot IMG (20,756,480 bytes), unchanged from the previously validated candidate; no flashable ZIP or automatic APK installation.
+- Exact firmware, vendor and boot-layout compatibility checks, verified off-device backups and a working rollback route remain prerequisites. The standalone IMG does not automate the previous installer's guards or rollback.
 - SELinux, module signatures and thermal/battery safeguards retained.
 
 ## Verification
@@ -28,25 +28,18 @@
 | Kernel boot, Wi-Fi, Bluetooth, hotspot, SIM/calls/data, camera, fingerprint, sound, root | Owner reported PASS on RMX3241 F.11 |
 | KL Manager v0.4 profiles and logs | Phone: 25/25 settings, 9/9 logs PASS |
 | v0.4.1 icon and signer | Build/signature PASS; phone icon test pending |
-| New recovery installer | RC2 device guard FAIL; RC3 firmware string lookup FAIL; RC4 local simulations 5/5 PASS; physical RC4 NOT TESTED |
+| IMG and both APK assets | Remote SHA-256/size 3/3 PASS; fresh IMG phone validation NOT TESTED |
 | Sustained gaming/FPS, battery endurance, charging, thermal, other firmware | NOT TESTED |
 
-## Flashing instructions (for controlled validation only)
+## Distribution and controlled validation
 
-1. Confirm RMX3241, RUI 4 F.11, unlocked bootloader and compatible custom recovery.
-2. Back up the complete original boot partition off-device and confirm a recovery/rollback route.
-3. Mount installed vendor and decrypt data in recovery.
-4. Select the ZIP. The installer checks unlocked bootloader, boot geometry, exact vendor modules and ramdisk/DTB compatibility. It creates a unique backup in Download/KL-Kernel-Backups before any write. On an already matching RC4 kernel, it should take the no-write path.
-5. If recovery rejects the installation, stop and collect the recovery log. Do not force it or bypass checks. If a rollback fails, restore the backup before rebooting.
-6. Reboot only after a verified successful install. Install the included Manager APKs manually as needed and grant root explicitly. Automatic APK installation is not guaranteed.
-
-Never flash on unverified firmware or other devices. Recovery access following an incompatible flash is not guaranteed.
+Three separate files only. The kernel is a complete boot image, not a recovery ZIP; the two APKs are installed manually. Do not install this draft until the current bootloop cause and compatibility prerequisites have been checked. Preserve the exact stock and known-working APatch images off-device, confirm the current firmware and unlocked status, and establish a working rollback route. No automatic backup or rollback is provided by the standalone IMG. Never use it on RUI 2, a locked device or unverified firmware. Do not relock with modified boot installed.
 
 ## Assets (SHA-256 verified)
 
 | File | SHA-256 |
 | --- | --- |
-| KL-Kernel-RMX3241-RUI4-F11-R1-RC4.zip | `7ef0280b6caa50e7e3811905d5e7db87c737165fc889d809996ce695a1fdc5b0` |
+| KL-Kernel-RMX3241-F11-4.19.236-boot.img | `45bd4456e1ade35bf231ee30166f0c80f16fa9769c1a6e83892588ad6b1700f5` |
 | KL-Manager-0.4.1-RC1-signed.apk | `42fc65eda17e7f2d5172186b9ce89d49e0ec8bdaa4c2090252dfbca4711aeacf` |
 | KernelSU-Next-33758.apk | `1a11d27dfe0351bfae33e7f1277dd163a8ec0fd8ad1f9a2f4eae06fdf8806bc5` |
 
