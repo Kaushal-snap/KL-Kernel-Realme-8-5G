@@ -762,6 +762,14 @@ struct perf_event_context {
 	int				nr_freq;
 	int				rotate_disable;
 	atomic_t			refcount;
+#ifndef __GENKSYMS__
+	/* Use verified 4-byte OEM padding after refcount, not its storage. */
+	/*
+	 * Set when nr_events != nr_active, except tolerant to events not
+	 * necessary to be active due to scheduling constraints, such as cgroups.
+	 */
+	int				rotate_necessary;
+#endif
 	struct task_struct		*task;
 
 	/*
@@ -784,6 +792,38 @@ struct perf_event_context {
 	void				*task_ctx_data; /* pmu specific data */
 	struct rcu_head			rcu_head;
 };
+#ifndef __GENKSYMS__
+/* Exact stock ARM64 F.11 DWARF layout, fail closed on configuration drift. */
+_Static_assert(sizeof(struct perf_event_context) == 264, "F11 perf context size");
+_Static_assert(__alignof__(struct perf_event_context) == 8, "F11 perf context alignment");
+_Static_assert(__builtin_offsetof(struct perf_event_context, pmu) == 0, "F11 perf pmu offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, lock) == 8, "F11 perf lock offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, mutex) == 16, "F11 perf mutex offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, active_ctx_list) == 56, "F11 perf active_ctx_list offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, pinned_groups) == 72, "F11 perf pinned_groups offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, flexible_groups) == 88, "F11 perf flexible_groups offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, event_list) == 104, "F11 perf event_list offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, pinned_active) == 120, "F11 perf pinned_active offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, flexible_active) == 136, "F11 perf flexible_active offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, nr_events) == 152, "F11 perf nr_events offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, nr_active) == 156, "F11 perf nr_active offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, is_active) == 160, "F11 perf is_active offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, nr_stat) == 164, "F11 perf nr_stat offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, nr_freq) == 168, "F11 perf nr_freq offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, rotate_disable) == 172, "F11 perf rotate_disable offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, refcount) == 176, "F11 perf refcount offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, rotate_necessary) == 180, "F11 perf rotate_necessary offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, task) == 184, "F11 perf task offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, time) == 192, "F11 perf time offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, timestamp) == 200, "F11 perf timestamp offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, parent_ctx) == 208, "F11 perf parent_ctx offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, parent_gen) == 216, "F11 perf parent_gen offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, generation) == 224, "F11 perf generation offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, pin_count) == 232, "F11 perf pin_count offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, task_ctx_data) == 240, "F11 perf task_ctx_data offset");
+_Static_assert(__builtin_offsetof(struct perf_event_context, rcu_head) == 248, "F11 perf rcu_head offset");
+#endif
+
 
 /*
  * Number of contexts where an event can trigger:
