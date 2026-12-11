@@ -3,10 +3,10 @@
 **By Kaushal Labana | KL 06**  
 **Linux:** 4.19.236-KL-Kernel+  
 **Test target:** Realme 8 5G (RMX3241), Realme UI 4.0, RMX3241_11_F.11  
-**Status:** Draft validation candidate — not ready for public distribution.
+**Status:** Experimental validation candidate — publicly listed, not validated as stable.
 
 > [!WARNING]
-> The same kernel payload previously booted on the owner's F.11 device. A subsequent custom-kernel bootloop was reported; the exact flashed ZIP and root cause are not established. The device was recovered using its historical APatch boot image. The new draft is packaging-only: three unchanged payloads, no new kernel build. Fresh physical boot, hardware and rollback validation remains pending. Do not flash or redistribute until validation and corresponding-source requirements are complete.
+> The same kernel payload previously booted on the owner's F.11 device. A subsequent custom-kernel bootloop was reported; the exact flashed ZIP and root cause are not established. The device was recovered using its historical APatch boot image. IMG RC1 is packaging-only: three unchanged payloads, no new kernel build. Fresh physical boot, hardware and rollback validation remains pending. Do not flash or redistribute until validation and corresponding-source requirements are complete.
 
 ## Changelog
 
@@ -33,7 +33,7 @@
 
 ## Distribution and controlled validation
 
-Three separate files only. The kernel is a complete boot image, not a recovery ZIP; the two APKs are installed manually. Do not install this draft until the current bootloop cause and compatibility prerequisites have been checked. Preserve the exact stock and known-working APatch images off-device, confirm the current firmware and unlocked status, and establish a working rollback route. No automatic backup or rollback is provided by the standalone IMG. Never use it on RUI 2, a locked device or unverified firmware. Do not relock with modified boot installed.
+Three separate files only. The kernel is a complete boot image, not a recovery ZIP; the two APKs are installed manually. Do not install this candidate until the current bootloop cause and compatibility prerequisites have been checked. Preserve the exact stock and known-working APatch images off-device, confirm the current firmware and unlocked status, and establish a working rollback route. No automatic backup or rollback is provided by the standalone IMG. Never use it on RUI 2, a locked device or unverified firmware. Do not relock with modified boot installed.
 
 ## Assets (SHA-256 verified)
 
@@ -47,6 +47,6 @@ Three separate files only. The kernel is a complete boot image, not a recovery Z
 
 KL integration and Manager: Kaushal Labana / KL 06. OEM base: Realme, Oplus, MediaTek and contributors. Linux stable and KernelSU Next contributors. All testers.
 
-The modified Linux kernel remains GPL-2.0-only. Exact corresponding source, required configuration/build/install scripts and third-party redistribution review are pending. Original independently owned branding and release materials retain their applicable proprietary terms. See repository NOTICES.md and LICENSE.
+The modified Linux kernel remains GPL-2.0-only. Reconstructed kernel source, final config and build instructions are available at the repository root. Independent binary identity, complete installation scripts and third-party redistribution review remain pending. Original independently owned branding and release materials retain their applicable proprietary terms. See repository NOTICES.md, COPYING and LICENSE-KL-MATERIALS.md.
 
-**Release gate:** corresponding source and redistribution review, then physical recovery and rollback validation. Keep this release unpublished until the gates are complete.
+**Release gate:** corresponding source and redistribution review, then physical recovery and rollback validation. General distribution and installation should remain on hold until the gates are complete.

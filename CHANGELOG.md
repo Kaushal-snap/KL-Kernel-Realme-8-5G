@@ -24,4 +24,4 @@
 - Guarded recovery package: host simulations passed; new recovery installer on-phone validation pending.
 - Test target: RMX3241, realme UI 4.0, RMX3241_11_F.11. No universal firmware/device claim.
 
-Public binary assets pending source compliance and distribution review.
+IMG RC1 is publicly listed; complete distribution review and fresh physical validation remain pending.

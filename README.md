@@ -9,16 +9,24 @@
 ![Linux](https://img.shields.io/badge/Linux-4.19.236-7c3aed?style=for-the-badge)
 ![Device](https://img.shields.io/badge/Device-RMX3241-0891b2?style=for-the-badge)
 ![Firmware](https://img.shields.io/badge/Tested-RUI4%20F.11-15803d?style=for-the-badge)
-![Release](https://img.shields.io/badge/Release-IMG%20RC1%20draft-f59e0b?style=for-the-badge)
-[![Original materials: Proprietary](https://img.shields.io/badge/Original%20materials-All%20Rights%20Reserved-9333ea?style=for-the-badge)](LICENSE)
+![Release](https://img.shields.io/badge/Release-IMG%20RC1%20experimental-f59e0b?style=for-the-badge)
+[![Original materials: Proprietary](https://img.shields.io/badge/Original%20materials-All%20Rights%20Reserved-9333ea?style=for-the-badge)](LICENSE-KL-MATERIALS.md)
 [![Kernel: GPL-2.0-only](https://img.shields.io/badge/Kernel-GPL--2.0--only-64748b?style=for-the-badge)](NOTICES.md)
 
-[**Full kernel source**](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/source/f11-4.19.236) · [**Source guide**](SOURCE.md) · [**Releases**](../../releases) · [**Changelog**](CHANGELOG.md) · [**IMG RC1 release notes**](RELEASE_NOTES.md) · [**Credits & licensing**](NOTICES.md) · [**Report a bug**](../../issues)
+[**Full kernel source**](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/main) · [**Source guide**](SOURCE.md) · [**Releases**](../../releases) · [**Changelog**](CHANGELOG.md) · [**IMG RC1 release notes**](RELEASE_NOTES.md) · [**Credits & licensing**](NOTICES.md) · [**Report a bug**](../../issues)
 
 </div>
 
 > [!IMPORTANT]
-> IMG RC1 is a draft validation candidate, not a public-ready release. Do not redistribute or flash it until the corresponding source, third-party redistribution review and fresh physical boot/rollback validation are complete. See [IMG RC1 release notes](RELEASE_NOTES.md).
+> IMG RC1 is publicly listed but remains an experimental validation candidate, not a validated stable release. Do not redistribute or flash it until the corresponding source, third-party redistribution review and fresh physical boot/rollback validation are complete. See [IMG RC1 release notes](RELEASE_NOTES.md).
+
+## Build and ROM integration
+
+```bash
+git clone --branch main https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G.git kernel/realme/mt6833
+```
+
+Full reconstructed kernel tree is at the repository root. Use `arch/arm64/configs/kl_kernel_f11_defconfig` and [build instructions](KL-Kernel.md). Source-export CI passed compilation and 449/449 radio ABI checks; independent binary identity and direct ROM build remain unverified.
 
 ## Highlights
 
@@ -47,15 +55,15 @@
 
 ## Installation
 
-The IMG RC1 draft contains a complete boot image and two separate APKs, not a flashable recovery ZIP. A compatible unlocked RMX3241 running exact RUI 4 F.11, verified off-device boot backup, and known working recovery/fastbootd route are prerequisites for controlled validation. A standalone image does not run the previous ZIP installer's compatibility, backup or rollback checks automatically. Do not flash a locked bootloader, RUI 2 or unverified firmware; do not relock while using a modified boot image.
+The IMG RC1 release contains a complete boot image and two separate APKs, not a flashable recovery ZIP. A compatible unlocked RMX3241 running exact RUI 4 F.11, verified off-device boot backup, and known working recovery/fastbootd route are prerequisites for controlled validation. A standalone image does not run the previous ZIP installer's compatibility, backup or rollback checks automatically. Do not flash a locked bootloader, RUI 2 or unverified firmware; do not relock while using a modified boot image.
 
-KL Manager and KernelSU Next are separate APKs for manual installation. Root access must be explicitly granted by the user. Publication and general installation are on hold pending fresh physical validation and licensing/source review.
+KL Manager and KernelSU Next are separate APKs for manual installation. Root access must be explicitly granted by the user. General installation is not recommended pending fresh physical validation and licensing/source review.
 
 ## Licensing
 
 **Copyright © 2026 Kaushal Labana (KL 06). All Rights Reserved.**
 
-Original independently owned release materials are **Proprietary / All Rights Reserved**, subject to the scope and exceptions in [LICENSE](LICENSE). Unauthorized copying, modification, redistribution, sublicensing or commercial use of these materials requires prior written permission, except as otherwise permitted by applicable licenses, law or GitHub's terms.
+Original independently owned release materials are **Proprietary / All Rights Reserved**, subject to the scope and exceptions in [LICENSE](LICENSE-KL-MATERIALS.md). Unauthorized copying, modification, redistribution, sublicensing or commercial use of these materials requires prior written permission, except as otherwise permitted by applicable licenses, law or GitHub's terms.
 
 The modified Linux kernel remains **GPL-2.0-only**. Corresponding source and compilation/installation scripts must be made available for distributed binaries. KernelSU Next and other third-party components retain their applicable licenses and copyrights. Previously granted open-source rights are not revoked. See [NOTICES](NOTICES.md). Private signing keys, personal logs and unrelated development work remain private.
 

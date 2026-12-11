@@ -4,7 +4,7 @@ Target: Realme 8 5G (RMX3241), Realme UI 4.0 F.11, ARM64, Linux 4.19.236.
 
 ## Source status
 
-The [complete kernel source tree](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/source/f11-4.19.236) is available on branch `source/f11-4.19.236`. Export [CI](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/actions/runs/48601278821) passed compilation and 449/449 radio ABI checks. Commit `7a92554a2c701df235eb092c88c2b4924607a590`, tree `a25c091fa51e10423a6be0e64dd10a63400a7cf3`. The final configuration is `arch/arm64/configs/kl_kernel_f11_defconfig`. The main branch remains a reconstruction kit and release documentation. Independent binary identity, installation scripts, redistribution review and fresh physical validation remain pending.
+The [complete kernel source tree](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/main) is available on branch `main`. Export [CI](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/actions/runs/48601278821) passed compilation and 449/449 radio ABI checks. Commit `7a92554a2c701df235eb092c88c2b4924607a590`, tree `a25c091fa51e10423a6be0e64dd10a63400a7cf3`. The final configuration is `arch/arm64/configs/kl_kernel_f11_defconfig`. The verified source tree is now at the root of main, with release documentation added; the original source snapshot commit remains unchanged in history. Independent binary identity, installation scripts, redistribution review and fresh physical validation remain pending.
 
 ## Pinned inputs
 
@@ -16,14 +16,14 @@ The [complete kernel source tree](https://github.com/Kaushal-snap/KL-Kernel-Real
 | Linux stable 4.19.236 | https://github.com/gregkh/linux | `67aefbfee14b1f29cb4529911aef7322899ecc8b` |
 | KernelSU Next | https://github.com/KernelSU-Next/KernelSU-Next | `e5f5ec998de88b9fc43c62cff8f7ae12d3f4800a` |
 
-## Reconstruction
+## Reconstruction and build
 
-Clone this repository. Review [merge recipe](build-recipes/f11-merge-diagnostic.yml) and [kernel recipe](build-recipes/f11-kernel.yml). The former fetches pinned sources, applies OEM patches, replays the ten merge resolvers and exports a verified delta; the latter applies that delta, integrates the matching vendor modules and KernelSU Next, configures and builds the kernel, and checks radio ABI. The archived recipes are not active GitHub Actions. To run them in a separate build checkout, restore their original paths under `.github/workflows/`, adapt branch triggers, and review all dependencies. The recipe paths are adapted to this repository's kernel/ directory. The public module verification certificate is not a private signing key.
+Use [KL-Kernel.md](KL-Kernel.md) and `kl-kernel-build/build.sh`. The original reconstruction inputs and archived build recipes are preserved at [historical kit commit](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/26ed3546d3b654a5a6ce57d85e5fa9aaaa1f2a6d); the completed exporter is preserved at [export commit](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/1ee21148d8e0c266d96f203a7b23bd83b71c74ac). These historical paths are not needed for cloning the assembled tree. No development workflow is active on main.
 
 ## ROM integration
 
-A ROM maintainer can clone the full source branch and place it at `kernel/realme/mt6833` (or the location required by their device tree), set the device tree's kernel source/config options to the actual exported config, and integrate the matching kernel-side vendor module sources. These are illustrative paths, not a tested Android 17 BoardConfig. Do not point a ROM build at this patch kit as if it were the kernel tree. Verify DTB/DTBO, module signatures, ABI, VINTF/HAL, RIL, SELinux and actual phone boot before distribution. Do not reuse on RUI 2/3 or a locked bootloader.
+A ROM maintainer can clone main and place it at `kernel/realme/mt6833` (or the location required by their device tree), set the device tree's kernel source/config options to the actual exported config, and integrate the matching kernel-side vendor module sources. These are illustrative paths, not a tested Android 17 BoardConfig. Verify DTB/DTBO, module signatures, ABI, VINTF/HAL, RIL, SELinux and actual phone boot before distribution. Do not reuse on RUI 2/3 or a locked bootloader.
 
 ## Licensing
 
-Kernel modifications retain applicable upstream licenses, including GPL-2.0-only with applicable Linux syscall exception. The original Linux [COPYING](kernel/COPYING) and [license texts](kernel/LICENSES/) are provided. Preserve all upstream notices. See [NOTICES.md](NOTICES.md); the repository's proprietary presentation license does not restrict GPL-covered code. No binary release is authorized by this source-kit publication.
+Kernel modifications retain applicable upstream licenses, including GPL-2.0-only with applicable Linux syscall exception. The original Linux [COPYING](COPYING) and [license texts](LICENSES/) are provided. Preserve all upstream notices. See [NOTICES.md](NOTICES.md); the repository's proprietary presentation license does not restrict GPL-covered code. Source availability does not establish physical compatibility or complete distribution compliance.

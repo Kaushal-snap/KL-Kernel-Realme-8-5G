@@ -9,7 +9,7 @@
 
 ## Original KL 06 materials
 
-Copyright (c) 2026 Kaushal Labana (KL 06). All Rights Reserved. [LICENSE](LICENSE) sets proprietary terms only for original independently owned materials not subject to existing grants. It does not replace the kernel or third-party licenses.
+Copyright (c) 2026 Kaushal Labana (KL 06). All Rights Reserved. [LICENSE](LICENSE-KL-MATERIALS.md) sets proprietary terms only for original independently owned materials not subject to existing grants. It does not replace the kernel or third-party licenses.
 
 ## Distribution requirements
 
@@ -19,4 +19,4 @@ KL Manager and branding are separate from the kernel. Existing component license
 
 ## Release status
 
-The pinned source reconstruction kit is now available; see [SOURCE.md](SOURCE.md). The complete assembled corresponding source, final configuration, installation scripts and redistribution inventory remain pending. IMG RC1 remains a draft validation candidate until these requirements and physical recovery validation are complete. 
+The reconstructed kernel source and final configuration are available at the repository root; see [SOURCE.md](SOURCE.md). Compilation and 449/449 radio ABI checks passed. IMG RC1 is publicly listed but remains experimental. Independent binary identity, complete installation scripts, redistribution review and fresh physical validation remain pending.
