@@ -127,15 +127,18 @@ static DEFINE_RWLOCK(qdisc_mod_lock);
 /* The list of all installed queueing disciplines. */
 
 static struct Qdisc_ops *qdisc_base;
+static const struct Qdisc_ops *qdisc_real_tx_ops;
 
 /* Register/unregister queueing discipline */
 
-int register_qdisc(struct Qdisc_ops *qops)
+static int register_qdisc_common(struct Qdisc_ops *qops, bool real_tx)
 {
 	struct Qdisc_ops *q, **qp;
 	int rc = -EEXIST;
 
 	write_lock(&qdisc_mod_lock);
+	if (real_tx && qdisc_real_tx_ops)
+		goto out;
 	for (qp = &qdisc_base; (q = *qp) != NULL; qp = &q->next)
 		if (!strcmp(qops->id, q->id))
 			goto out;
@@ -163,6 +166,8 @@ int register_qdisc(struct Qdisc_ops *qops)
 
 	qops->next = NULL;
 	*qp = qops;
+	if (real_tx)
+		qdisc_real_tx_ops = qops;
 	rc = 0;
 out:
 	write_unlock(&qdisc_mod_lock);
@@ -172,7 +177,28 @@ out_einval:
 	rc = -EINVAL;
 	goto out;
 }
+int register_qdisc(struct Qdisc_ops *qops)
+{
+	return register_qdisc_common(qops, false);
+}
 EXPORT_SYMBOL(register_qdisc);
+
+/* Only MQPRIO uses this extension in this pinned source tree. */
+int register_qdisc_real_tx(struct Qdisc_ops *qops)
+{
+	return register_qdisc_common(qops, true);
+}
+EXPORT_SYMBOL_GPL(register_qdisc_real_tx);
+
+bool qdisc_is_real_tx_ops(const struct Qdisc_ops *qops)
+{
+	bool match;
+
+	read_lock(&qdisc_mod_lock);
+	match = qdisc_real_tx_ops == qops;
+	read_unlock(&qdisc_mod_lock);
+	return match;
+}
 
 int unregister_qdisc(struct Qdisc_ops *qops)
 {
@@ -185,6 +211,8 @@ int unregister_qdisc(struct Qdisc_ops *qops)
 			break;
 	if (q) {
 		*qp = q->next;
+		if (qdisc_real_tx_ops == q)
+			qdisc_real_tx_ops = NULL;
 		q->next = NULL;
 		err = 0;
 	}
@@ -311,6 +339,24 @@ struct Qdisc *qdisc_lookup(struct net_device *dev, u32 handle)
 		q = qdisc_match_from_root(
 			dev_ingress_queue(dev)->qdisc_sleeping,
 			handle);
+out:
+	return q;
+}
+
+struct Qdisc *qdisc_lookup_rcu(struct net_device *dev, u32 handle)
+{
+	struct netdev_queue *nq;
+	struct Qdisc *q;
+
+	if (!handle)
+		return NULL;
+	q = qdisc_match_from_root(dev->qdisc, handle);
+	if (q)
+		goto out;
+
+	nq = dev_ingress_queue_rcu(dev);
+	if (nq)
+		q = qdisc_match_from_root(nq->qdisc_sleeping, handle);
 out:
 	return q;
 }
@@ -496,6 +542,12 @@ static struct qdisc_size_table *qdisc_get_stab(struct nlattr *opt,
 			continue;
 		stab->refcnt++;
 		return stab;
+	}
+
+	if (s->size_log > STAB_SIZE_LOG_MAX ||
+	    s->cell_log > STAB_SIZE_LOG_MAX) {
+		NL_SET_ERR_MSG(extack, "Invalid logarithmic size of size table");
+		return ERR_PTR(-EINVAL);
 	}
 
 	stab = kmalloc(sizeof(*stab) + tsize * sizeof(u16), GFP_KERNEL);
@@ -922,7 +974,7 @@ static void notify_and_destroy(struct net *net, struct sk_buff *skb,
 		qdisc_notify(net, skb, n, clid, old, new);
 
 	if (old)
-		qdisc_destroy(old);
+		qdisc_put(old);
 }
 
 /* Graft qdisc "new" to class "classid" of qdisc "parent" or
@@ -975,7 +1027,7 @@ static int qdisc_graft(struct net_device *dev, struct Qdisc *parent,
 				qdisc_refcount_inc(new);
 
 			if (!ingress)
-				qdisc_destroy(old);
+				qdisc_put(old);
 		}
 
 skip:
@@ -1107,7 +1159,7 @@ static struct Qdisc *qdisc_create(struct net_device *dev,
 
 	err = -ENOENT;
 	if (!ops) {
-		NL_SET_ERR_MSG(extack, "Specified qdisc not found");
+		NL_SET_ERR_MSG(extack, "Specified qdisc kind is unknown");
 		goto err_out;
 	}
 
@@ -1583,7 +1635,7 @@ graft:
 	err = qdisc_graft(dev, p, skb, n, clid, q, NULL, extack);
 	if (err) {
 		if (q)
-			qdisc_destroy(q);
+			qdisc_put(q);
 		return err;
 	}
 
