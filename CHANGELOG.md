@@ -1,3 +1,9 @@
+# Reproducibility and release-source maintenance — 2026-12-11
+
+- Add offline IMG packaging and exact-reference roundtrip test; no change to existing release assets.
+- Add paired clean-build comparison with shared ephemeral signing key and fixed metadata; historical binary identity and cross-run reproducibility remain open.
+- Add workflow to create a separate pinned complete-source tag and link it from the historical binary release without retagging it. CI result pending.
+
 # Repository maintenance — 2026-12-11
 
 - Link the existing IMG RC1 to the pinned reconstructed kernel source; historical release tag and assets retained.

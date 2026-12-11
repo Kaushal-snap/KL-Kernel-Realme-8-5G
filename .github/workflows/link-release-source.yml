@@ -1,0 +1,42 @@
+name: Link existing IMG release to pinned complete source
+on:
+  workflow_dispatch:
+  push:
+    branches: [maintenance/reproducible-img]
+permissions:
+  contents: write
+jobs:
+  source-link:
+    if: github.repository == 'Kaushal-snap/KL-Kernel-Realme-8-5G'
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Verify immutable references and add source tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: Kaushal-snap/KL-Kernel-Realme-8-5G
+        run: |
+          set -euo pipefail
+          api="repos/$REPO"
+          old=v1.0-img-rc1
+          tag=v1.0-img-rc1-source
+          pinned=2e62e0d373b766a30c5bbbd7644dc852a422dacc
+          test "$(gh api "$api/git/ref/tags/$old" --jq .object.sha)" = c89d359676c75e73932c1934ebb2c899ece04a1b
+          test "$(gh api "$api/git/commits/$pinned" --jq .tree.sha)" = a25c091fa51e10423a6be0e64dd10a63400a7cf3
+          if ! gh api "$api/git/ref/tags/$tag" > /tmp/source-tag.json; then
+            gh api --method POST "$api/git/refs" -f ref="refs/tags/$tag" -f sha="$pinned" > /tmp/source-tag.json
+          fi
+          test "$(gh api "$api/git/ref/tags/$tag" --jq .object.sha)" = "$pinned"
+          gh api "$api/releases/tags/$old" > /tmp/release.json
+          jq -e '.tag_name == "v1.0-img-rc1" and (.assets | length == 3) and any(.assets[]; .name == "KL-Kernel-RMX3241-F11-4.19.236-boot.img" and .digest == "sha256:45bd4456e1ade35bf231ee30166f0c80f16fa9769c1a6e83892588ad6b1700f5")' /tmp/release.json
+          id="$(jq -r .id /tmp/release.json)"
+          marker='<!-- kl-source-tag-v1 -->'
+          if ! jq -r .body /tmp/release.json | grep -Fq "$marker"; then
+            jq --arg note "$marker
+          ## Complete kernel source
+          The historical binary release tag predates source publication. Download the pinned reconstructed source from [v1.0-img-rc1-source](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/v1.0-img-rc1-source) ([source tar.gz](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/archive/refs/tags/v1.0-img-rc1-source.tar.gz)). The automatic archives on the old binary tag are not the kernel source. Exact byte identity with the distributed IMG is not yet proven. Original release tag, assets and release status are unchanged." '{body: ((.body // "") + "\n\n" + $note)}' /tmp/release.json > /tmp/patch.json
+            gh api --method PATCH "$api/releases/$id" --input /tmp/patch.json > /tmp/updated.json
+          fi
+          gh api "$api/releases/tags/$old" > /tmp/updated.json
+          jq -e --arg marker "$marker" '.body | contains($marker)' /tmp/updated.json
+          diff <(jq -S '{tag_name,draft,prerelease,assets:[.assets[] | {id,name,size,digest}]}' /tmp/release.json) <(jq -S '{tag_name,draft,prerelease,assets:[.assets[] | {id,name,size,digest}]}' /tmp/updated.json)
+          echo "PASS: source tag verified; original binary release unchanged except source link"

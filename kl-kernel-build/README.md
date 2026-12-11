@@ -22,3 +22,9 @@ The historical reconstruction delta `stable236.patch` (SHA-256 `b37f33799972f8ac
 Original Image.gz SHA-256: `48f6b50528c0c211dd4b69c16234f2f4de58cd4adb3efed61ab9534cc33ec243`.
 Historical reconstructed Image.gz SHA-256: `3373fe11754555d2f77144a94d3ee10e79ce787cba27648fcf67753130050c87`.
 They differ; the reason is not established. Record compiler, config, build environment, hashes and ABI output when comparing. CI output is not a flashable boot image. A complete boot-image assembly recipe for the distributed binary is still outstanding; use only the verified release IMG for supported device testing.
+
+## Reproducibility and offline boot packaging
+
+The reproducibility workflow builds the same checkout twice at the same output path with fixed metadata and a single ephemeral module signing key. It compares Image, Image.gz, Module.symvers, public signing certificate and compile configuration. No private key is uploaded. Across separate runs, a different generated signing certificate can change the binary; an authorized persistent signing key and pinned build environment are required for cross-run bit identity. Historical release binary identity remains unproven.
+
+The offline packer verifies the exact existing release IMG SHA-256, Android v2 header and boot ID, original kernel hash and ARM64 gzip format. It proves a byte-for-byte reference roundtrip, then substitutes only the new kernel and recomputes kernel size and boot ID. Ramdisk, DTB and all other header fields are preserved. It rejects trailing data and unexpected layouts; it does not modify AVB or flash any partition. New outputs are experimental CI artifacts, not release assets. Physical testing remains mandatory.
