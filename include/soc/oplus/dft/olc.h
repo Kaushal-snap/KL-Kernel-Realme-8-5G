@@ -1,1 +1,1 @@
-../system/olc.h
+../../../../vendor/oplus/kernel/system/include/olc.h
