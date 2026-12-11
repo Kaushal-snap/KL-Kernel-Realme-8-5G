@@ -4,6 +4,8 @@ obj-y += sched_assist_rwsem.o
 obj-y += sched_assist_futex.o
 obj-y += sched_assist_workqueue.o
 obj-y += sched_assist_rt.o
+obj-$(CONFIG_LOCKING_PROTECT) += sched_assist_locking.o
+
 
 #qcom
 ifeq ($(CONFIG_OPLUS_SYSTEM_KERNEL_QCOM), y)
