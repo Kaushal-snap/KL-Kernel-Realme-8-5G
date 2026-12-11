@@ -27,6 +27,7 @@
 | Review option | Open |
 | --- | --- |
 | Changes grouped by topic | **[Start here](REVIEW.md)** |
+| Detailed stable upgrade review | **[Smaller subsystem commits](STABLE_REVIEW.md)** |
 | Original OEM vs. KL-Kernel | [Full code comparison](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/compare/review-oem-4.19.191...review-kl-4.19.236) |
 | Individual review commits | [13 review commits](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commits/review-kl-4.19.236/) |
 | Original development record | [77 recorded commits](DEVELOPMENT_HISTORY.md) |

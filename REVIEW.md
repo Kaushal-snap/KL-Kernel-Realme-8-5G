@@ -4,6 +4,8 @@
 
 Realme 8 5G (RMX3241) · Linux 4.19.191 → 4.19.236 · RUI 4 F.11 target
 
+**[Detailed review branch](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commits/kl-kernel-detailed/)** — the stable update is split into 390 review commits.
+
 ## Changes by topic
 
 Click a change to see its actual Git diff. Start with the category you want to review; there is no need to scroll through the entire history.
@@ -11,7 +13,7 @@ Click a change to see its actual Git diff. Start with the category you want to r
 | Area | Change | Code diff |
 | --- | --- | --- |
 | Base | Official Realme Android T kernel input | [OEM source tree](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/762c86a63e0fbc1812c03f92cae5539c9ca62008) |
-| Kernel update | Linux 4.19.236 and F.11 merge/ABI resolutions | [View changes](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commit/b97fa9e2507a075d6d55d5ca3da2f7f542049431) |
+| Kernel update | Linux 4.19.236 and F.11 merge/ABI resolutions | **[Detailed stable changes](STABLE_REVIEW.md)** |
 | CPU / memory | OEM locking and memory reclaim ports | [View changes](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commit/a378b08cba7c64c49a61a31cc7af307ab0d49ca5) |
 | Storage | Preserve MMC host operations layout | [View changes](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commit/e4e0a22270d2a771e76348c86783a8e1dbdf6b96) |
 | Vendor | Matching OEM vendor kernel sources | [View import](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commit/12362a78f37bf8507603d3302490a6c7b2a9529c) |
