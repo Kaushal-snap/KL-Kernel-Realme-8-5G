@@ -1039,6 +1039,11 @@ struct rq {
 #if defined(OPLUS_FEATURE_SCHED_ASSIST) && defined(CONFIG_SCHED_WALT)
 	u64 window_start;
 #endif /* defined(OPLUS_FEATURE_SCHED_ASSIST) && defined(CONFIG_SCHED_WALT) */
+#ifdef CONFIG_LOCKING_PROTECT
+	int rq_locking_task;
+	int rq_picked_locking_cont;
+	struct list_head locking_thread_list;
+#endif
 };
 
 #ifdef CONFIG_FAIR_GROUP_SCHED

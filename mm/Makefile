@@ -140,3 +140,4 @@ obj-$(CONFIG_DUMP_TASKS_MEM) += task_mem/
 #endif /*defined(OPLUS_FEATURE_MEMLEAK_DETECT)
 
 obj-y += async_shrink_slabd.o
+obj-$(CONFIG_SHRINK_LRU_TRYLOCK) += reclaim_lessdelay.o
