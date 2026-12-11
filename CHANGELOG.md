@@ -1,3 +1,9 @@
+# Repository maintenance — 2026-12-11
+
+- Link the existing IMG RC1 to the pinned reconstructed kernel source; historical release tag and assets retained.
+- Add clean-clone build CI and documentation, correct the live checksum manifest, and document ROM integration and installation prerequisites.
+- No kernel, config, certificate, APK or boot image changes. Fresh CI and independent phone/binary verification pending until measured.
+
 # R1 RC4 — private validation candidate
 
 - RC3 phone firmware-string guard failed before boot write.

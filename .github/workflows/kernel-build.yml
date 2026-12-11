@@ -1,0 +1,72 @@
+name: KL-Kernel clean-clone build
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, maintenance/release-build]
+permissions:
+  contents: read
+concurrency:
+  group: kernel-build-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify build inputs
+        run: |
+          set -euxo pipefail
+          (cd kl-kernel-build && sha256sum -c SHA256SUMS)
+          test "$(python3 -c 'import json; print(len(json.load(open("kl-kernel-build/f11-radio-crcs.json"))))')" = 449
+          for opt in MODVERSIONS MODULE_SIG MODULE_SIG_FORCE SECURITY_SELINUX THERMAL; do
+            grep -Fx "CONFIG_${opt}=y" arch/arm64/configs/kl_kernel_f11_defconfig
+          done
+      - name: Install build dependencies
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y bc bison flex libssl-dev libelf-dev gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi cpio rsync dwarves
+      - name: Fetch pinned Android Clang
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          git init "$RUNNER_TEMP/clang-prebuilt"
+          fetched=0
+          for host in android.googlesource.com android.1.googlesource.com android.googleid.googlesource.com; do
+            if git -C "$RUNNER_TEMP/clang-prebuilt" -c http.version=HTTP/1.1 fetch --depth=1 --filter=blob:none "https://$host/platform/prebuilts/clang/host/linux-x86" refs/tags/android-11.0.0_r1; then
+              git -C "$RUNNER_TEMP/clang-prebuilt" sparse-checkout init --cone
+              git -C "$RUNNER_TEMP/clang-prebuilt" sparse-checkout set clang-r383902
+              if git -C "$RUNNER_TEMP/clang-prebuilt" checkout --detach FETCH_HEAD && test -x "$RUNNER_TEMP/clang-prebuilt/clang-r383902/bin/clang"; then
+                fetched=1
+                break
+              fi
+            fi
+            sleep 5
+          done
+          test "$fetched" = 1
+          git -C "$RUNNER_TEMP/clang-prebuilt" rev-parse HEAD | tee "$RUNNER_TEMP/evidence/compiler-commit.txt"
+          test "$(cat "$RUNNER_TEMP/evidence/compiler-commit.txt")" = 252aba16f513a857bc923172f67b0e55e23de35f
+          "$RUNNER_TEMP/clang-prebuilt/clang-r383902/bin/clang" --version | tee "$RUNNER_TEMP/evidence/compiler-version.txt"
+          grep -F r383902 "$RUNNER_TEMP/evidence/compiler-version.txt"
+      - name: Compile assembled source and enforce radio ABI
+        run: |
+          set -euxo pipefail
+          export CLANG_DIR="$RUNNER_TEMP/clang-prebuilt/clang-r383902"
+          bash kl-kernel-build/build.sh "$RUNNER_TEMP/kl-out" 2>&1 | tee "$RUNNER_TEMP/evidence/build.log"
+          python3 kl-kernel-build/check-f11-radio-abi.py "$RUNNER_TEMP/kl-out/Module.symvers" | tee "$RUNNER_TEMP/evidence/radio-abi.txt"
+          grep -Fx '449/449 stock kernel import CRCs match' "$RUNNER_TEMP/evidence/radio-abi.txt"
+          for opt in MODVERSIONS MODULE_SIG MODULE_SIG_FORCE SECURITY_SELINUX THERMAL; do
+            grep -Fx "CONFIG_${opt}=y" "$RUNNER_TEMP/kl-out/.config"
+          done
+          sha256sum "$RUNNER_TEMP/kl-out/arch/arm64/boot/Image.gz" | tee "$RUNNER_TEMP/evidence/image.sha256"
+          git rev-parse HEAD > "$RUNNER_TEMP/evidence/source-commit.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kernel-build-evidence
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: warn

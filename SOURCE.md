@@ -10,6 +10,10 @@ The [complete kernel source tree](https://github.com/Kaushal-snap/KL-Kernel-Real
 
 See [REVIEW.md](REVIEW.md) for the actual OEM-to-KL source diff and separate reconstructed review commits. [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md) records the original input and build-recipe history without private session links.
 
+## Release-to-source mapping
+
+The historical `v1.0-img-rc1` tag points to `c89d359676c75e73932c1934ebb2c899ece04a1b`, before full source publication. Do not use its automatic source archives as the kernel source. Use [the pinned complete review snapshot](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/2e62e0d373b766a30c5bbbd7644dc852a422dacc) (`review-kl-4.19.236`, Git tree `a25c091fa51e10423a6be0e64dd10a63400a7cf3`). This is the verified reconstructed source, not proof of byte-identical release IMG reproduction. Existing release assets and tag remain unchanged.
+
 ## Pinned inputs
 
 | Component | Source | Commit |
@@ -22,7 +26,7 @@ See [REVIEW.md](REVIEW.md) for the actual OEM-to-KL source diff and separate rec
 
 ## Reconstruction and build
 
-Use [KL-Kernel.md](KL-Kernel.md) and `kl-kernel-build/build.sh`. The original reconstruction inputs and archived build recipes are preserved at [historical kit commit](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/26ed3546d3b654a5a6ce57d85e5fa9aaaa1f2a6d); the completed exporter is preserved at [export commit](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/1ee21148d8e0c266d96f203a7b23bd83b71c74ac). These historical paths are not needed for cloning the assembled tree. No development workflow is active on main.
+Use [KL-Kernel.md](KL-Kernel.md) and `kl-kernel-build/build.sh`. The original reconstruction inputs and archived build recipes are preserved at [historical kit commit](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/26ed3546d3b654a5a6ce57d85e5fa9aaaa1f2a6d); the completed exporter is preserved at [export commit](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/1ee21148d8e0c266d96f203a7b23bd83b71c74ac). These historical paths are not needed for cloning the assembled tree. The clean-clone CI recipe in `.github/workflows/kernel-build.yml` checks the assembled tree, without publishing or flashing binaries. See [build verification](kl-kernel-build/README.md).
 
 ## ROM integration
 

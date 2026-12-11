@@ -43,6 +43,10 @@ Three separate files only. The kernel is a complete boot image, not a recovery Z
 | KL-Manager-0.4.1-RC1-signed.apk | `42fc65eda17e7f2d5172186b9ce89d49e0ec8bdaa4c2090252dfbca4711aeacf` |
 | KernelSU-Next-33758.apk | `1a11d27dfe0351bfae33e7f1277dd163a8ec0fd8ad1f9a2f4eae06fdf8806bc5` |
 
+## Source download
+
+The historical release tag predates full source export. The [complete pinned kernel source](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/2e62e0d373b766a30c5bbbd7644dc852a422dacc) is available separately. Automatic source archives for the old release tag contain presentation files only. The original image and reconstructed Image.gz hashes differ; exact binary reproduction is pending.
+
 ## Credits and licensing
 
 KL integration and Manager: Kaushal Labana / KL 06. OEM base: Realme, Oplus, MediaTek and contributors. Linux stable and KernelSU Next contributors. All testers.

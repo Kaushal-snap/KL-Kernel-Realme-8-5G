@@ -34,6 +34,10 @@
 
 The review stages are reconstructed from actual code changes and verified against the exact exported source tree. They are not the original incremental upstream commit history.
 
+## Download and exact source
+
+The [existing IMG RC1 release](../../releases/tag/v1.0-img-rc1) is owner-tested on F.11. Its historical release tag predates the full source export, so use the [pinned complete kernel source](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/2e62e0d373b766a30c5bbbd7644dc852a422dacc) rather than the automatic source archives attached to that old tag. Independent binary identity and redistribution review remain open. See [installation and recovery prerequisites](INSTALL.md), [ROM integration](ROM_INTEGRATION.md) and [build verification](kl-kernel-build/README.md).
+
 ## Build and ROM integration
 
 ```bash
