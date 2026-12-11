@@ -20,6 +20,10 @@
 > [!IMPORTANT]
 > IMG RC1 is publicly listed but remains an experimental validation candidate, not a validated stable release. Do not redistribute or flash it until the corresponding source, third-party redistribution review and fresh physical boot/rollback validation are complete. See [IMG RC1 release notes](RELEASE_NOTES.md).
 
+## Review the code
+
+[Individual source changes](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commits/review-kl-4.19.236/) · [OEM-to-KL comparison](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/compare/review-oem-4.19.191...review-kl-4.19.236) · [Review guide](REVIEW.md) · [Original development record](DEVELOPMENT_HISTORY.md)
+
 ## Build and ROM integration
 
 ```bash

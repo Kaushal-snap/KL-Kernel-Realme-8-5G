@@ -4,7 +4,7 @@
 - **Linux stable:** Linux kernel contributors and maintainers; [Linux stable source](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/).
 - **OEM base and device-specific work:** Realme, Oplus, MediaTek and their upstream contributors; [Realme kernel open source](https://github.com/realme-kernel-opensource).
 - **KernelSU Next:** [project contributors](https://github.com/KernelSU-Next/KernelSU-Next).
-- **Community references reviewed:** realme-mediatek-dev and techyminati MT6833 trees. Reference review is not a claim that their code was incorporated. Exact inherited attribution must follow the build manifest and source notices.
+- **OEM donor ports:** official Realme 11 MT6833 Android T kernel ([`90aaf973`](https://github.com/realme-kernel-opensource/realme_11_MT6833-AndroidT-kernel-source/tree/90aaf973612e26413b66353d4fb9023f545100c5)) and vendor ([`04b65ad`](https://github.com/realme-kernel-opensource/realme_11_MT6833-AndroidT-vendor-source/tree/04b65adf0c70fdeb51e6d41c52c74ac6c89fe579)) supplied scheduler locking and memory reclaim compatibility ports. Preserve original Oplus/OEM and upstream notices. Community reference inspection was not a pinned build dependency; previous reference records remain in Git history.
 - **Testing:** KL 06 and device testers.
 
 ## Original KL 06 materials
