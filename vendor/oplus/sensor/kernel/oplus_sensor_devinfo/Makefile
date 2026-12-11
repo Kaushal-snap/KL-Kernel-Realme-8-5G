@@ -13,7 +13,7 @@ subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/sensor/2.0/mtk_nanohub/na
 subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/sensor/2.0/core
 subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/scp/$(CONFIG_MTK_PLATFORM)
 subdir-ccflags-y += -D CONFIG_OPLUS_SENSOR_MTK68XX
-ifeq ($(findstring k419, $(TARGET_PRODUCT)), k419)
+ifeq ($(VERSION).$(PATCHLEVEL),4.19)
 subdir-ccflags-y += -D LINUX_KERNEL_VERSION_419
 subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/scp/include
 endif
