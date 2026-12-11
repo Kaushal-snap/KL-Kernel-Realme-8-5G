@@ -108,13 +108,60 @@ struct Qdisc {
 
 	spinlock_t		busylock ____cacheline_aligned_in_smp;
 	spinlock_t		seqlock;
+#ifndef __GENKSYMS__
+	struct rcu_head		rcu;
+#endif
 };
+#ifndef __GENKSYMS__
+_Static_assert(sizeof(struct Qdisc) == 320, "F11 Qdisc size");
+_Static_assert(__alignof__(struct Qdisc) == 64, "F11 Qdisc alignment");
+_Static_assert(__builtin_offsetof(struct Qdisc, enqueue) == 0, "F11 Qdisc enqueue offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, dequeue) == 8, "F11 Qdisc dequeue offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, flags) == 16, "F11 Qdisc flags offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, limit) == 20, "F11 Qdisc limit offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, ops) == 24, "F11 Qdisc ops offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, stab) == 32, "F11 Qdisc stab offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, hash) == 40, "F11 Qdisc hash offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, handle) == 56, "F11 Qdisc handle offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, parent) == 60, "F11 Qdisc parent offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, dev_queue) == 64, "F11 Qdisc dev_queue offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, rate_est) == 72, "F11 Qdisc rate_est offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, cpu_bstats) == 80, "F11 Qdisc cpu_bstats offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, cpu_qstats) == 88, "F11 Qdisc cpu_qstats offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, padded) == 96, "F11 Qdisc padded offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, refcnt) == 100, "F11 Qdisc refcnt offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, gso_skb) == 128, "F11 Qdisc gso_skb offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, q) == 152, "F11 Qdisc q offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, bstats) == 176, "F11 Qdisc bstats offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, running) == 188, "F11 Qdisc running offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, qstats) == 192, "F11 Qdisc qstats offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, state) == 216, "F11 Qdisc state offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, next_sched) == 224, "F11 Qdisc next_sched offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, skb_bad_txq) == 232, "F11 Qdisc skb_bad_txq offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, busylock) == 256, "F11 Qdisc busylock offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, seqlock) == 260, "F11 Qdisc seqlock offset");
+_Static_assert(__builtin_offsetof(struct Qdisc, rcu) == 264, "F11 Qdisc rcu offset");
+#endif
+
 
 static inline void qdisc_refcount_inc(struct Qdisc *qdisc)
 {
 	if (qdisc->flags & TCQ_F_BUILTIN)
 		return;
 	refcount_inc(&qdisc->refcnt);
+}
+
+/* Intended to be used by unlocked users, when concurrent qdisc release is
+ * possible.
+ */
+
+static inline struct Qdisc *qdisc_refcount_inc_nz(struct Qdisc *qdisc)
+{
+	if (qdisc->flags & TCQ_F_BUILTIN)
+		return qdisc;
+	if (refcount_inc_not_zero(&qdisc->refcnt))
+		return qdisc;
+	return NULL;
 }
 
 static inline bool qdisc_is_running(struct Qdisc *qdisc)
@@ -229,6 +276,32 @@ struct Qdisc_ops {
 
 	struct module		*owner;
 };
+#ifndef __GENKSYMS__
+_Static_assert(sizeof(struct Qdisc_ops) == 168, "F11 Qdisc_ops size");
+_Static_assert(__alignof__(struct Qdisc_ops) == 8, "F11 Qdisc_ops alignment");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, next) == 0, "F11 Qdisc_ops next offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, cl_ops) == 8, "F11 Qdisc_ops cl_ops offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, id) == 16, "F11 Qdisc_ops id offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, priv_size) == 32, "F11 Qdisc_ops priv_size offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, static_flags) == 36, "F11 Qdisc_ops static_flags offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, enqueue) == 40, "F11 Qdisc_ops enqueue offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, dequeue) == 48, "F11 Qdisc_ops dequeue offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, peek) == 56, "F11 Qdisc_ops peek offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, init) == 64, "F11 Qdisc_ops init offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, reset) == 72, "F11 Qdisc_ops reset offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, destroy) == 80, "F11 Qdisc_ops destroy offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, change) == 88, "F11 Qdisc_ops change offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, attach) == 96, "F11 Qdisc_ops attach offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, change_tx_queue_len) == 104, "F11 Qdisc_ops change_tx_queue_len offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, dump) == 112, "F11 Qdisc_ops dump offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, dump_stats) == 120, "F11 Qdisc_ops dump_stats offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, ingress_block_set) == 128, "F11 Qdisc_ops ingress_block_set offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, egress_block_set) == 136, "F11 Qdisc_ops egress_block_set offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, ingress_block_get) == 144, "F11 Qdisc_ops ingress_block_get offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, egress_block_get) == 152, "F11 Qdisc_ops egress_block_get offset");
+_Static_assert(__builtin_offsetof(struct Qdisc_ops, owner) == 160, "F11 Qdisc_ops owner offset");
+#endif
+
 
 
 struct tcf_result {
@@ -486,6 +559,12 @@ extern struct Qdisc noop_qdisc;
 extern struct Qdisc_ops noop_qdisc_ops;
 extern struct Qdisc_ops pfifo_fast_ops;
 extern struct Qdisc_ops mq_qdisc_ops;
+
+void mq_change_real_num_tx(struct Qdisc *sch, unsigned int new_real_tx);
+#ifdef CONFIG_NET_SCHED
+int register_qdisc_real_tx(struct Qdisc_ops *qops);
+bool qdisc_is_real_tx_ops(const struct Qdisc_ops *qops);
+#endif
 extern struct Qdisc_ops noqueue_qdisc_ops;
 extern const struct Qdisc_ops *default_qdisc_ops;
 static inline const struct Qdisc_ops *
@@ -547,6 +626,8 @@ void qdisc_class_hash_grow(struct Qdisc *, struct Qdisc_class_hash *);
 void qdisc_class_hash_destroy(struct Qdisc_class_hash *);
 
 int dev_qdisc_change_tx_queue_len(struct net_device *dev);
+void dev_qdisc_change_real_num_tx(struct net_device *dev,
+				  unsigned int new_real_tx);
 void dev_init_scheduler(struct net_device *dev);
 void dev_shutdown(struct net_device *dev);
 void dev_activate(struct net_device *dev);
@@ -555,7 +636,8 @@ void dev_deactivate_many(struct list_head *head);
 struct Qdisc *dev_graft_qdisc(struct netdev_queue *dev_queue,
 			      struct Qdisc *qdisc);
 void qdisc_reset(struct Qdisc *qdisc);
-void qdisc_destroy(struct Qdisc *qdisc);
+void qdisc_put(struct Qdisc *qdisc);
+void qdisc_put_unlocked(struct Qdisc *qdisc);
 void qdisc_tree_reduce_backlog(struct Qdisc *qdisc, unsigned int n,
 			       unsigned int len);
 struct Qdisc *qdisc_alloc(struct netdev_queue *dev_queue,
@@ -1058,6 +1140,7 @@ struct psched_ratecfg {
 	u64	rate_bytes_ps; /* bytes per second */
 	u32	mult;
 	u16	overhead;
+	u16	mpu;
 	u8	linklayer;
 	u8	shift;
 };
@@ -1066,6 +1149,9 @@ static inline u64 psched_l2t_ns(const struct psched_ratecfg *r,
 				unsigned int len)
 {
 	len += r->overhead;
+
+	if (len < r->mpu)
+		len = r->mpu;
 
 	if (unlikely(r->linklayer == TC_LINKLAYER_ATM))
 		return ((u64)(DIV_ROUND_UP(len,48)*53) * r->mult) >> r->shift;
@@ -1089,6 +1175,7 @@ static inline void psched_ratecfg_getrate(struct tc_ratespec *res,
 	res->rate = min_t(u64, r->rate_bytes_ps, ~0U);
 
 	res->overhead = r->overhead;
+	res->mpu = r->mpu;
 	res->linklayer = (r->linklayer & TC_LINKLAYER_MASK);
 }
 
