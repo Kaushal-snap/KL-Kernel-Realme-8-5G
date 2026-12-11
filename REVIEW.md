@@ -32,13 +32,14 @@ Click a change to see its actual Git diff. Start with the category you want to r
 | Final review tree | Exact match to verified source export |
 | Source-export compilation | PASS |
 | Stock radio import CRCs | 449/449 match |
-| Fresh phone / direct ROM testing | NOT TESTED |
+| Current IMG on RUI 4 F.11 | Stable / all features working (owner report) |
+| Independent phone / direct ROM validation | NOT TESTED |
 
 [Review reconstruction CI](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/actions/runs/48714567027) · [Source-export build CI](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/actions/runs/48601278821)
 
 ## Provenance and limitations
 
-The 13 review commits are reconstructed source stages, not backdated original commits. Original author/commit records (77 kernel-input and build-recipe commits) are indexed separately in [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md). Linux stable integration was a synthetic tree merge, not a linear upstream cherry-pick history. See [upstream stable commits](https://github.com/gregkh/linux/compare/v4.19.191...v4.19.236), [pinned sources](SOURCE.md) and [credits](NOTICES.md). The actual OEM input is official Realme family source, not independently proven to be the exact shipped F.11 binary source. Review final tree SHA: `a25c091fa51e10423a6be0e64dd10a63400a7cf3`. No kernel code changes were made during review publication. Independent binary identity, fresh phone/rollback testing and distribution review remain pending.
+The 13 review commits are reconstructed source stages, not backdated original commits. Original author/commit records (77 kernel-input and build-recipe commits) are indexed separately in [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md). Linux stable integration was a synthetic tree merge, not a linear upstream cherry-pick history. See [upstream stable commits](https://github.com/gregkh/linux/compare/v4.19.191...v4.19.236), [pinned sources](SOURCE.md) and [credits](NOTICES.md). The actual OEM input is official Realme family source, not independently proven to be the exact shipped F.11 binary source. Review final tree SHA: `a25c091fa51e10423a6be0e64dd10a63400a7cf3`. No kernel code changes were made during review publication. Independent binary identity, direct ROM/rollback validation and distribution review remain pending.
 
 ## Complete local diff
 

@@ -9,7 +9,7 @@
 ![Linux](https://img.shields.io/badge/Linux-4.19.236-7c3aed?style=for-the-badge)
 ![Device](https://img.shields.io/badge/Device-RMX3241-0891b2?style=for-the-badge)
 ![Firmware](https://img.shields.io/badge/Tested-RUI4%20F.11-15803d?style=for-the-badge)
-![Release](https://img.shields.io/badge/Release-IMG%20RC1%20experimental-f59e0b?style=for-the-badge)
+![Release](https://img.shields.io/badge/Release-IMG%20RC1%20owner--tested-15803d?style=for-the-badge)
 [![Original materials: Proprietary](https://img.shields.io/badge/Original%20materials-All%20Rights%20Reserved-9333ea?style=for-the-badge)](LICENSE-KL-MATERIALS.md)
 [![Kernel: GPL-2.0-only](https://img.shields.io/badge/Kernel-GPL--2.0--only-64748b?style=for-the-badge)](NOTICES.md)
 
@@ -17,8 +17,10 @@
 
 </div>
 
-> [!IMPORTANT]
-> IMG RC1 is publicly listed but remains an experimental validation candidate, not a validated stable release. Do not redistribute or flash it until the corresponding source, third-party redistribution review and fresh physical boot/rollback validation are complete. See [IMG RC1 release notes](RELEASE_NOTES.md).
+> **Release status:** Current IMG RC1 is reported stable and working by the device owner on RUI 4.0 F.11.
+
+> [!WARNING]
+> Supported firmware: Realme UI 4.0 F.11 on RMX3241 only. Do not flash on RUI 2 or RUI 3: incompatible firmware may cause a bootloop. Keep an off-device stock boot backup and a working rollback route.
 
 ## What changed?
 
@@ -60,15 +62,13 @@ Full reconstructed kernel tree is at the repository root. Use `arch/arm64/config
 | Manager v0.4 profile readback | 25/25 PASS |
 | Manager v0.4 action logs | 9/9 PASS |
 | v0.4.1 branded launcher | Build and APK signature PASS; phone test pending |
-| Standalone boot IMG + two APKs | SHA-256 verified; fresh physical validation pending |
-| Other devices or firmware | NOT VERIFIED |
-| FPS, battery endurance, sustained thermal/charging | NOT VERIFIED |
+| Current boot IMG | Owner reports stable and all features working; asset SHA-256 verified |
 
 ## Installation
 
-The IMG RC1 release contains a complete boot image and two separate APKs, not a flashable recovery ZIP. A compatible unlocked RMX3241 running exact RUI 4 F.11, verified off-device boot backup, and known working recovery/fastbootd route are prerequisites for controlled validation. A standalone image does not run the previous ZIP installer's compatibility, backup or rollback checks automatically. Do not flash a locked bootloader, RUI 2 or unverified firmware; do not relock while using a modified boot image.
+The IMG RC1 release contains a complete boot image and two separate APKs, not a flashable recovery ZIP. A compatible unlocked RMX3241 running exact RUI 4 F.11, verified off-device boot backup, and known working recovery/fastbootd route are prerequisites for controlled validation. A standalone image does not run the previous ZIP installer's compatibility, backup or rollback checks automatically. Do not flash a locked bootloader, RUI 2/3 or unverified firmware; do not relock while using a modified boot image.
 
-KL Manager and KernelSU Next are separate APKs for manual installation. Root access must be explicitly granted by the user. General installation is not recommended pending fresh physical validation and licensing/source review.
+KL Manager and KernelSU Next are separate APKs for manual installation. Root access must be explicitly granted by the user. Owner-reported stability applies only to the current IMG on the supported firmware; independent validation is not implied.
 
 ## Licensing
 

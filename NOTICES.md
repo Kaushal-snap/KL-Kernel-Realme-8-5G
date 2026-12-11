@@ -19,4 +19,4 @@ KL Manager and branding are separate from the kernel. Existing component license
 
 ## Release status
 
-The reconstructed kernel source and final configuration are available at the repository root; see [SOURCE.md](SOURCE.md). Compilation and 449/449 radio ABI checks passed. IMG RC1 is publicly listed but remains experimental. Independent binary identity, complete installation scripts, redistribution review and fresh physical validation remain pending.
+The reconstructed kernel source and final configuration are available at the repository root; see [SOURCE.md](SOURCE.md). Compilation and 449/449 radio ABI checks passed. IMG RC1 is publicly listed and reported stable by the device owner on RUI 4.0 F.11. Independent binary identity, complete installation scripts, redistribution review and independent physical validation remain pending.
