@@ -6,6 +6,10 @@ Target: Realme 8 5G (RMX3241), Realme UI 4.0 F.11, ARM64, Linux 4.19.236.
 
 The [complete kernel source tree](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/main) is available on branch `main`. Export [CI](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/actions/runs/48601278821) passed compilation and 449/449 radio ABI checks. Commit `7a92554a2c701df235eb092c88c2b4924607a590`, tree `a25c091fa51e10423a6be0e64dd10a63400a7cf3`. The final configuration is `arch/arm64/configs/kl_kernel_f11_defconfig`. The verified source tree is now at the root of main, with release documentation added; the original source snapshot commit remains unchanged in history. Independent binary identity, installation scripts, redistribution review and independent physical validation remain pending. Current IMG is reported stable by the device owner on RUI 4.0 F.11; RUI 2/3 are incompatible and may bootloop.
 
+## Original upstream history
+
+[kl-kernel-upstream](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commits/kl-kernel-upstream/) contains genuine Linux and OEM ancestry, with exact reviewed KL tree and successful compilation/449 ABI in [CI 48945981354](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/actions/runs/48945981354). See [UPSTREAM_HISTORY.md](UPSTREAM_HISTORY.md) for component ancestry and integration scope. The original review snapshots remain available for audit.
+
 ## Code review
 
 See [REVIEW.md](REVIEW.md) for the actual OEM-to-KL source diff and separate reconstructed review commits. [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md) records the original input and build-recipe history without private session links.

@@ -1,3 +1,9 @@
+# Upstream and repository maintenance — 2026-12-12
+
+- Genuine Linux and OEM history published and verified in CI 48945981354; exact original review tree and strict 449/449 ABI PASS.
+- Add vendor/KernelSU ancestry finalization, tested main promotion, new immutable source tag and release mapping automation; pending CI.
+- Add configuration guidance, build badge, raw kernel artifacts and upstream 4.19.325 patch inventory. No kernel code or stable IMG/APK change.
+
 # Reproducibility and release-source maintenance — 2026-12-11
 
 - Add offline IMG packaging and exact-reference roundtrip test; no change to existing release assets.

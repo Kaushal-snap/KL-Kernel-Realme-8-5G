@@ -6,7 +6,7 @@ Target: RMX3241 / MT6833, ARM64, OEM Android 13 F.11 vendor baseline. This is an
 git clone --branch main https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G.git kernel/realme/mt6833
 ```
 
-For a fixed verified source snapshot, checkout `review-kl-4.19.236` (commit `2e62e0d373b766a30c5bbbd7644dc852a422dacc`). Example BoardConfig options, subject to the ROM build system:
+The maintained main is the recommended integration entrypoint. For original upstream history see [kl-kernel-upstream](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commits/kl-kernel-upstream/). For a fixed verified source snapshot, checkout `review-kl-4.19.236` (commit `2e62e0d373b766a30c5bbbd7644dc852a422dacc`). Example BoardConfig options, subject to the ROM build system:
 
 ```makefile
 TARGET_KERNEL_SOURCE := kernel/realme/mt6833

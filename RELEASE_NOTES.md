@@ -45,6 +45,8 @@ Three separate files only. The kernel is a complete boot image, not a recovery Z
 
 ## Source download
 
+The verified original Linux/OEM ancestry is available at [kl-kernel-upstream](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commits/kl-kernel-upstream/). See [UPSTREAM_HISTORY.md](UPSTREAM_HISTORY.md). The existing IMG and APKs remain unchanged.
+
 The historical release tag predates full source export. The [complete pinned kernel source](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/tree/2e62e0d373b766a30c5bbbd7644dc852a422dacc) is available separately. Automatic source archives for the old release tag contain presentation files only. The original image and reconstructed Image.gz hashes differ; exact binary reproduction is pending.
 
 ## Credits and licensing

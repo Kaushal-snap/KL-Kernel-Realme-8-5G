@@ -22,17 +22,20 @@
 > [!WARNING]
 > Supported firmware: Realme UI 4.0 F.11 on RMX3241 only. Do not flash on RUI 2 or RUI 3: incompatible firmware may cause a bootloop. Keep an off-device stock boot backup and a working rollback route.
 
+[![Clean-clone build](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/actions/workflows/kernel-build.yml/badge.svg?branch=main)](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/actions/workflows/kernel-build.yml)
+
 ## What changed?
 
 | Review option | Open |
 | --- | --- |
+| Original Linux and OEM Git history | [Upstream integration commits](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commits/kl-kernel-upstream/) · [Provenance](UPSTREAM_HISTORY.md) |
 | Changes grouped by topic | **[Start here](REVIEW.md)** |
 | Detailed stable upgrade review | **[Smaller subsystem commits](STABLE_REVIEW.md)** |
 | Original OEM vs. KL-Kernel | [Full code comparison](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/compare/review-oem-4.19.191...review-kl-4.19.236) |
 | Individual review commits | [13 review commits](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commits/review-kl-4.19.236/) |
 | Original development record | [77 recorded commits](DEVELOPMENT_HISTORY.md) |
 
-The review stages are reconstructed from actual code changes and verified against the exact exported source tree. They are not the original incremental upstream commit history.
+The original Linux and OEM history is available in kl-kernel-upstream (CI verified). The older review stages are reconstructed from actual code changes and verified against the exact exported source tree; they are not the original incremental upstream history. See [kernel configuration and development gates](KERNEL_CONFIGURATION.md).
 
 ## Download and exact source
 
