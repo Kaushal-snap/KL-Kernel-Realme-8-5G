@@ -1,0 +1,76 @@
+name: Import genuine Linux and OEM history
+on:
+  workflow_dispatch:
+  push:
+    branches: [maintenance/import-upstream-history]
+permissions:
+  contents: write
+concurrency:
+  group: kl-import-upstream-history
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'Kaushal-snap/KL-Kernel-Realme-8-5G'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Save import scripts outside working checkout
+        run: |
+          mkdir -p "$RUNNER_TEMP/history-evidence"
+          cp kl-kernel-build/import-upstream-history.sh kl-kernel-build/publish-upstream-history.sh "$RUNNER_TEMP/"
+          df -h
+      - name: Fetch genuine complete ancestry and reconstruct reviewed integration
+        run: bash "$RUNNER_TEMP/import-upstream-history.sh"
+      - name: Install build dependencies
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y bc bison flex libssl-dev libelf-dev gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi cpio rsync dwarves
+      - name: Fetch pinned Android Clang
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          git init "$RUNNER_TEMP/clang-prebuilt"
+          fetched=0
+          for host in android.googlesource.com android.1.googlesource.com android.googleid.googlesource.com; do
+            if git -C "$RUNNER_TEMP/clang-prebuilt" -c http.version=HTTP/1.1 fetch --depth=1 --filter=blob:none "https://$host/platform/prebuilts/clang/host/linux-x86" refs/tags/android-11.0.0_r1; then
+              git -C "$RUNNER_TEMP/clang-prebuilt" sparse-checkout init --cone
+              git -C "$RUNNER_TEMP/clang-prebuilt" sparse-checkout set clang-r383902
+              if git -C "$RUNNER_TEMP/clang-prebuilt" checkout --detach FETCH_HEAD && test -x "$RUNNER_TEMP/clang-prebuilt/clang-r383902/bin/clang"; then
+                fetched=1
+                break
+              fi
+            fi
+            sleep 5
+          done
+          test "$fetched" = 1
+          git -C "$RUNNER_TEMP/clang-prebuilt" rev-parse HEAD | tee "$RUNNER_TEMP/evidence/compiler-commit.txt"
+          test "$(cat "$RUNNER_TEMP/evidence/compiler-commit.txt")" = 252aba16f513a857bc923172f67b0e55e23de35f
+          "$RUNNER_TEMP/clang-prebuilt/clang-r383902/bin/clang" --version | tee "$RUNNER_TEMP/evidence/compiler-version.txt"
+          grep -F r383902 "$RUNNER_TEMP/evidence/compiler-version.txt"
+      - name: Compile exact integration tree and verify ABI and safeguards
+        run: |
+          set -euxo pipefail
+          export CLANG_DIR="$RUNNER_TEMP/clang-prebuilt/clang-r383902"
+          export LOCALVERSION=+
+          (cd kl-kernel-build && sha256sum -c SHA256SUMS)
+          bash kl-kernel-build/build.sh "$RUNNER_TEMP/kl-out" 2>&1 | tee "$RUNNER_TEMP/history-evidence/build.log"
+          python3 kl-kernel-build/check-f11-radio-abi.py "$RUNNER_TEMP/kl-out/Module.symvers" | tee "$RUNNER_TEMP/history-evidence/radio-abi.txt"
+          grep -Fx '449/449 stock kernel import CRCs match' "$RUNNER_TEMP/history-evidence/radio-abi.txt"
+          for opt in MODVERSIONS MODULE_SIG MODULE_SIG_FORCE SECURITY_SELINUX THERMAL; do
+            grep -Fx "CONFIG_${opt}=y" "$RUNNER_TEMP/kl-out/.config"
+          done
+          sha256sum "$RUNNER_TEMP/kl-out/arch/arm64/boot/Image.gz" > "$RUNNER_TEMP/history-evidence/image.sha256"
+      - name: Publish genuine ancestry and verified source branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash "$RUNNER_TEMP/publish-upstream-history.sh"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upstream-history-evidence
+          path: ${{ runner.temp }}/history-evidence/
+          if-no-files-found: warn
