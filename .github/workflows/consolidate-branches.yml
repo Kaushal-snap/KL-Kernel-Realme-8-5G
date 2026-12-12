@@ -1,0 +1,105 @@
+name: Consolidate verified kernel branches
+on:
+  push:
+    branches: [development/full-history]
+permissions:
+  contents: write
+concurrency:
+  group: kl-branch-consolidation
+  cancel-in-progress: false
+jobs:
+  consolidate:
+    if: github.repository == 'Kaushal-snap/KL-Kernel-Realme-8-5G'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Archive all old tips and retire redundant branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ev="$RUNNER_TEMP/consolidation-evidence"
+          mkdir -p "$ev"
+          base=198356f710127370e68b5d133425ebaedbf51ef3
+          docs=4f480652f0c92daf19dccd0ea0b4186cf211f78a
+          oem=67969d76c14a5f567f31857beac6af2a98281318
+          review=003c64cbf249d259bc30d5028ac5dd2dd97dc9d7
+          control="$GITHUB_SHA"
+          archive=refs/tags/archive/branch-history-2026-12-12
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          g() { git -c "http.extraheader=AUTHORIZATION: basic $auth" "$@"; }
+          remote() { g ls-remote origin "$1" | cut -f1; }
+          test "$(remote refs/heads/main)" = "$base"
+          test "$(remote refs/heads/kl-kernel-upstream)" = "$review"
+          test "$(remote refs/heads/development/full-history)" = "$control"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          test "$(git rev-parse "$control^")" = "$docs"
+          test "$(git rev-parse "$docs^")" = "$base"
+          git diff --exit-code "$base" "$docs" -- . ':!CHANGELOG.md' ':!REVIEW.md' ':!STABLE_REVIEW.md' ':!UPSTREAM_HISTORY.md'
+          test "$(git rev-parse "$review^{tree}")" = a25c091fa51e10423a6be0e64dd10a63400a7cf3
+          test "$(git rev-parse "$oem^{tree}")" = e3ac7cb485a28196246a0127a7b1a0d20615f1e6
+          for pin in 67aefbfee14b1f29cb4529911aef7322899ecc8b "$oem" cf1d62192c06bd2ff3729386acda1020db371074 e5f5ec998de88b9fc43c62cff8f7ae12d3f4800a; do
+            git merge-base --is-ancestor "$pin" "$docs"
+          done
+          cat > "$ev/retire.txt" <<'EOF'
+          kl-kernel 2e62e0d373b766a30c5bbbd7644dc852a422dacc
+          kl-kernel-detailed 0e8a5217b23084543d04e68a6888dc3090556754
+          maintenance/finalize-history d5d1c3862aaaa6fc7ec13d88c966f4395fd6a73a
+          maintenance/import-upstream-history 5d9b7d910d4f28ee5b93d9bc896d53dd467f2bcb
+          maintenance/release-build 5796213f20166ad98b2055b4d6a0ec4786418051
+          maintenance/reproducible-img ba6189c47de74976f7efa99cb47f6e4f3ff62255
+          stock 762c86a63e0fbc1812c03f92cae5539c9ca62008
+          upstream/kernelsu-next e5f5ec998de88b9fc43c62cff8f7ae12d3f4800a
+          upstream/linux-4.19.236 67aefbfee14b1f29cb4529911aef7322899ecc8b
+          upstream/realme-android-t 67969d76c14a5f567f31857beac6af2a98281318
+          upstream/realme-vendor-android-t cf1d62192c06bd2ff3729386acda1020db371074
+          development/full-history ${{ github.sha }}
+          EOF
+          # Validate all retiring tips before making any deletion.
+          while read -r name sha; do
+            test "$(remote "refs/heads/$name")" = "$sha"
+          done < "$ev/retire.txt"
+          g ls-remote --tags origin > "$ev/tags-before.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config commit.gpgsign false
+          # Preserve every unique retired tip without polluting main's ancestry.
+          parents=(-p "$control")
+          while read -r name sha; do
+            if ! git merge-base --is-ancestor "$sha" "$control"; then parents+=(-p "$sha"); fi
+          done < "$ev/retire.txt"
+          saved=$(git commit-tree "$(git rev-parse "$docs^{tree}")" "${parents[@]}" -m "Archive retired KL-Kernel branches without rewriting history")
+          while read -r name sha; do
+            git merge-base --is-ancestor "$sha" "$saved"
+          done < "$ev/retire.txt"
+          test -z "$(remote "$archive")"
+          test -z "$(remote refs/heads/stock-oem)"
+          g push --atomic origin "$saved:$archive" "$oem:refs/heads/stock-oem" "$docs:refs/heads/main"
+          test "$(remote "$archive")" = "$saved"
+          test "$(remote refs/heads/stock-oem)" = "$oem"
+          test "$(remote refs/heads/main)" = "$docs"
+          # Original tag refs must still resolve to the exact same objects.
+          while read -r sha ref; do test "$(remote "$ref")" = "$sha"; done < "$ev/tags-before.txt"
+          delete_specs=()
+          while read -r name sha; do
+            test "$(remote "refs/heads/$name")" = "$sha"
+            git merge-base --is-ancestor "$sha" "$saved"
+            delete_specs+=(":refs/heads/$name")
+          done < "$ev/retire.txt"
+          g push --atomic origin "${delete_specs[@]}"
+          g ls-remote --heads origin | tee "$ev/branches-after.txt"
+          test "$(cut -f2 "$ev/branches-after.txt" | sort | paste -sd, -)" = refs/heads/kl-kernel-upstream,refs/heads/main,refs/heads/stock-oem
+          g ls-remote --tags origin > "$ev/tags-after.txt"
+          while read -r sha ref; do test "$(remote "$ref")" = "$sha"; done < "$ev/tags-before.txt"
+          echo "PASS: 3 branches, all prior tips archived, original tags intact; kernel code unchanged" | tee "$ev/result.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: branch-consolidation-evidence
+          path: ${{ runner.temp }}/consolidation-evidence/
+          if-no-files-found: warn
