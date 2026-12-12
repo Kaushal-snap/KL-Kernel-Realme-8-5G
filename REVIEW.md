@@ -4,7 +4,7 @@
 
 Realme 8 5G (RMX3241) · Linux 4.19.191 → 4.19.236 · RUI 4 F.11 target
 
-**[Detailed review branch](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commits/kl-kernel-detailed/)** — the stable update is split into 390 review commits.
+**[Detailed review branch](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commits/0e8a5217b23084543d04e68a6888dc3090556754/)** — the stable update is split into 390 review commits.
 
 ## Changes by topic
 

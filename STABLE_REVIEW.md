@@ -1,6 +1,6 @@
 # Linux 4.19.236 — detailed stable review
 
-**[Detailed commit history](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commits/kl-kernel-detailed/)** · **[Stock vs detailed KL-Kernel](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/compare/stock...kl-kernel-detailed)**
+**[Detailed commit history](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/commits/0e8a5217b23084543d04e68a6888dc3090556754/)** · **[Stock vs detailed KL-Kernel](https://github.com/Kaushal-snap/KL-Kernel-Realme-8-5G/compare/762c86a63e0fbc1812c03f92cae5539c9ca62008...0e8a5217b23084543d04e68a6888dc3090556754)**
 
 The original 36,173-line stable merge review has been split into **390 smaller commits** across 265 subsystem groups. The stable merge tree and final KL-Kernel tree are byte-for-byte identical in Git to the original verified source.
 
